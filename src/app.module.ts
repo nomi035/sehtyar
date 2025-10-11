@@ -5,6 +5,9 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { DoctorProfileModule } from './doctor-profile/doctor-profile.module';
+import { ReceptionistProfileModule } from './receptionist-profile/receptionist-profile.module';
+import { PatientProfileModule } from './patient-profile/patient-profile.module';
 
 @Module({
   imports: [
@@ -25,6 +28,9 @@ import { AuthModule } from './auth/auth.module';
   }),
      UsersModule,
      AuthModule,
+     DoctorProfileModule,
+     ReceptionistProfileModule,
+     PatientProfileModule,
   ],
   controllers: [AppController],
   providers: [AppService],

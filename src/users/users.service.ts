@@ -27,7 +27,8 @@ export class UsersService {
   }
 
   remove(id: number) {
-    return this.usersRepository.delete(id);
+     this.usersRepository.delete(id);
+     return {message: "User deleted successfully"};
   }
 
   async findOneByEmail(email: string){
