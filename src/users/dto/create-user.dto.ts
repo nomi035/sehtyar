@@ -1,24 +1,32 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { UserRole } from '../enum/user.enum';
+import { Genders } from '../entities/user.entity';
 
 export class CreateUserDto {
 
   @ApiProperty()
-  name: string;
-  
+  fullName: string;
+
+  @ApiProperty({ enum: Genders })
+  gender: Genders;
+
+
   @ApiProperty()
-  password: string;
+  country: string;
+
+  @ApiProperty()
+  city: string;
+
   @ApiProperty()
   email: string;
-  @ApiProperty()
-  phone: string;
-
 
   @ApiProperty()
-  address: string;
+  phoneNumber: string;
 
   @ApiProperty()
-  role: UserRole;
+  password: string;
 
- 
+  @ApiProperty()
+  confirmPassword: string;
+  
+
 }

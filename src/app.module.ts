@@ -9,6 +9,7 @@ import { DoctorProfileModule } from './doctor-profile/doctor-profile.module';
 import { ReceptionistProfileModule } from './receptionist-profile/receptionist-profile.module';
 import { PatientProfileModule } from './patient-profile/patient-profile.module';
 
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -31,6 +32,7 @@ import { PatientProfileModule } from './patient-profile/patient-profile.module';
      DoctorProfileModule,
      ReceptionistProfileModule,
      PatientProfileModule,
+    
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { Repository } from 'typeorm';
@@ -11,6 +11,10 @@ export class UsersService {
     @InjectRepository(User) private readonly usersRepository: Repository<User>,
   ){}
   create(createUserDto: CreateUserDto) {
+
+    if(createUserDto.password !== createUserDto.confirmPassword){
+      throw new HttpException("Password and Confirm Password do not match", 400);
+    }
     return this.usersRepository.save(createUserDto);
   }
 
