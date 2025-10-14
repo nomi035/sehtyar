@@ -7,6 +7,8 @@ import {
   Param,
   Delete,
   NotFoundException,
+  UseInterceptors,
+  UploadedFile,
 } from '@nestjs/common';
 import { DoctorProfileService } from './doctor-profile.service';
 import { CreateDoctorProfileDto } from './dto/create-doctor-profile.dto';
@@ -16,42 +18,58 @@ import { CreateUserDto } from 'src/users/dto/create-user.dto';
 import { CreateDoctorWithUserDto } from './dto/create-doctor-with-user.dto';
 import { ApiBody } from '@nestjs/swagger';
 import { DataSource } from 'typeorm';
+import { FileService } from 'src/file-upload/file-upload.service';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @Controller('doctor-profile')
 export class DoctorProfileController {
   constructor(
     private readonly userService: UsersService,
     private readonly doctorProfileService: DoctorProfileService,
+    private readonly fileService: FileService,
     private readonly dataSource: DataSource
   ) {}
 
-@Post()
-@ApiBody({ type: CreateDoctorWithUserDto })
-async create(@Body() createDoctorWithUserDto: CreateDoctorWithUserDto) {
-  const queryRunner = this.dataSource.createQueryRunner();
-  await queryRunner.connect();
-  await queryRunner.startTransaction();
-  const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
-  if (userExist) {
-    throw new NotFoundException('User already exists');
-  }
+  @Post()
+  @UseInterceptors(FileInterceptor('file')) 
+  @ApiBody({ type: CreateDoctorWithUserDto })
+  async create(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() createDoctorWithUserDto: CreateDoctorWithUserDto,
+  ) {
+    const queryRunner = this.dataSource.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
 
-  try {
-    const user = await this.userService.create(createDoctorWithUserDto.user);
-    const doctorProfile = await this.doctorProfileService.create({
-      ...createDoctorWithUserDto.doctorProfile,
-      userId: user.id,
-    });
-    await queryRunner.commitTransaction();
-    return doctorProfile;
+    try {
+      const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
+      if (userExist) {
+        throw new NotFoundException('User already exists');
+      }
 
-  } catch (error) {
-    await queryRunner.rollbackTransaction();
-    throw error;
-  } finally {
-    await queryRunner.release();
+      const user = await this.userService.create(createDoctorWithUserDto.user);
+
+      let profilePicUrl = '';
+      if (file) {
+        const uploadResult = await this.fileService.upload(file.buffer, file.originalname);
+        profilePicUrl = uploadResult;
+      }
+
+      const doctorProfile = await this.doctorProfileService.create({
+        ...createDoctorWithUserDto.doctorProfile,
+        userId: user.id,
+        profilePic: profilePicUrl,
+      });
+
+      await queryRunner.commitTransaction();
+      return doctorProfile;
+    } catch (error) {
+      await queryRunner.rollbackTransaction();
+      throw error;
+    } finally {
+      await queryRunner.release();
+    }
   }
-}
 
   @Get()
   findAll() {

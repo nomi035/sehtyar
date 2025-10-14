@@ -5,9 +5,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DoctorProfile } from './entities/doctor-profile.entity';
 import { User } from 'src/users/entities/user.entity';
 import { UsersModule } from 'src/users/users.module';
+import { FileUploadModule } from 'src/file-upload/file-upload.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([DoctorProfile,User]), UsersModule],
+  imports: [TypeOrmModule.forFeature([DoctorProfile,User]), UsersModule,FileUploadModule],
   controllers: [DoctorProfileController],
   providers: [DoctorProfileService],
 })
