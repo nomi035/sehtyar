@@ -50,7 +50,7 @@ export class DoctorProfile extends BaseEntity {
     servicesTreatementOffered: string[]
 
     @Column('text', { array: true ,nullable:true})
-    conditionTreatements: string[];
+    conditionTreatments: string[];
      
     @Column({ type: 'jsonb', nullable: true })
     education: DoctorEducation[];

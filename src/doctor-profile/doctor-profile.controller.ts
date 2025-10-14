@@ -40,11 +40,9 @@ export class DoctorProfileController {
 async create(
   @Body() createDoctorWithUserDto: CreateDoctorWithUserDto,
 ) { 
-  // console.log('User data:', createDoctorWithUserDto.user);
-  console.log('Doctor profile data:', createDoctorWithUserDto.doctorProfile);
   
   const user = await this.userService.create(createDoctorWithUserDto.user);
-  return await this.doctorProfileService.create(createDoctorWithUserDto.doctorProfile, user);
+  return await this.doctorProfileService.create({...createDoctorWithUserDto.doctorProfile,userId:user.id});
 }
 
   @Get()

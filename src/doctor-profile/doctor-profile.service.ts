@@ -10,12 +10,9 @@ import { User } from 'src/users/entities/user.entity';
 export class DoctorProfileService {
   constructor(@InjectRepository(DoctorProfile) private doctorProfileRepository: Repository<DoctorProfile>,
   ) {}
- async create(createDoctorProfileDto: CreateDoctorProfileDto, user: User) {
-  const doctorProfile = this.doctorProfileRepository.create({
-    ...createDoctorProfileDto,
-    user,
-  });
-  return await this.doctorProfileRepository.save(doctorProfile);
+ async create(createDoctorProfileDto: CreateDoctorProfileDto) {
+  
+  return await this.doctorProfileRepository.save(createDoctorProfileDto);
 }
 
   findAll() {

@@ -34,10 +34,10 @@ export class CreateDoctorProfileDto {
   primarySpecialization?: string[];
 
   @ApiProperty({ type: [String], example: ['ECG', 'Angioplasty'], required: false })
-  servicesTreatementOffered?: string[];
+  servicesTreatmentOffered?: string[];
 
   @ApiProperty({ type: [String], example: ['Hypertension', 'Diabetes'], required: false })
-  conditionTreatements?: string[];
+  conditionTreatments?: string[];
 
   @ApiProperty({ type: [DoctorEducationDto], required: false, example: [
     {
@@ -51,5 +51,7 @@ export class CreateDoctorProfileDto {
     }
   ] })
   education?: DoctorEducationDto[];
+
+  userId?: number;
 
 }
