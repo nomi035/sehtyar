@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { DoctorProfileModule } from './doctor-profile/doctor-profile.module';
 import { ReceptionistProfileModule } from './receptionist-profile/receptionist-profile.module';
 import { PatientProfileModule } from './patient-profile/patient-profile.module';
+import { AppointmentsModule } from './appointments/appointments.module';
 
 
 @Module({
@@ -32,6 +33,7 @@ import { PatientProfileModule } from './patient-profile/patient-profile.module';
      DoctorProfileModule,
      ReceptionistProfileModule,
      PatientProfileModule,
+     AppointmentsModule,
     
   ],
   controllers: [AppController],

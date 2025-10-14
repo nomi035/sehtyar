@@ -20,7 +20,7 @@ export class DoctorProfileService {
   }
 
   findOne(id: number) {
-    return this.doctorProfileRepository.findOne({ where: { id } });
+    return this.doctorProfileRepository.findOne({ where: { id }, relations: ["user"] });
   }
 
   update(id: number, updateDoctorProfileDto: UpdateDoctorProfileDto) {

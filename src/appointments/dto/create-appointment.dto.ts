@@ -1,0 +1,42 @@
+// create-appointment.dto.ts
+import { ApiProperty } from '@nestjs/swagger';
+import {
+  AppointmentStatus,
+  PaymentMethod,
+  AppointmentFor,
+} from '../entities/appointment.entity';
+
+export class CreateAppointmentDto {
+  @ApiProperty()
+  patientName?: string;
+
+  @ApiProperty()
+  phoneNumber?: string;
+
+  @ApiProperty({default:PaymentMethod.CASH})
+  paymentMethod: PaymentMethod;
+
+  @ApiProperty()
+  amount: string;
+
+  @ApiProperty()
+  notes?: string;
+
+  @ApiProperty()
+  appointmentDate?: string;
+
+  @ApiProperty()
+  appointmentTime?: string;
+
+  @ApiProperty({default:AppointmentFor.MYSELF})
+  appointmentFor: AppointmentFor;
+
+  @ApiProperty()
+  doctorId: number;
+
+  @ApiProperty()
+  patientId: number;
+
+  @ApiProperty()
+  bookedById: number;
+}

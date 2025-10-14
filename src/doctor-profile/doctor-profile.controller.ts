@@ -15,34 +15,42 @@ import { UsersService } from 'src/users/users.service';
 import { CreateUserDto } from 'src/users/dto/create-user.dto';
 import { CreateDoctorWithUserDto } from './dto/create-doctor-with-user.dto';
 import { ApiBody } from '@nestjs/swagger';
+import { DataSource } from 'typeorm';
 
 @Controller('doctor-profile')
 export class DoctorProfileController {
   constructor(
     private readonly userService: UsersService,
     private readonly doctorProfileService: DoctorProfileService,
+    private readonly dataSource: DataSource
   ) {}
 
-  @Post()
-// async create(
-//   @Body() createUserDto: CreateUserDto,
-//   @Body() createDoctorProfileDto: CreateDoctorProfileDto
-// ) { 
-  
-//   const user = await this.userService.create(createUserDto);
-
-
-//   return await this.doctorProfileService.create(createDoctorProfileDto, user);
-
-  
-// }
+@Post()
 @ApiBody({ type: CreateDoctorWithUserDto })
-async create(
-  @Body() createDoctorWithUserDto: CreateDoctorWithUserDto,
-) { 
-  
-  const user = await this.userService.create(createDoctorWithUserDto.user);
-  return await this.doctorProfileService.create({...createDoctorWithUserDto.doctorProfile,userId:user.id});
+async create(@Body() createDoctorWithUserDto: CreateDoctorWithUserDto) {
+  const queryRunner = this.dataSource.createQueryRunner();
+  await queryRunner.connect();
+  await queryRunner.startTransaction();
+  const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
+  if (userExist) {
+    throw new NotFoundException('User already exists');
+  }
+
+  try {
+    const user = await this.userService.create(createDoctorWithUserDto.user);
+    const doctorProfile = await this.doctorProfileService.create({
+      ...createDoctorWithUserDto.doctorProfile,
+      userId: user.id,
+    });
+    await queryRunner.commitTransaction();
+    return doctorProfile;
+
+  } catch (error) {
+    await queryRunner.rollbackTransaction();
+    throw error;
+  } finally {
+    await queryRunner.release();
+  }
 }
 
   @Get()
