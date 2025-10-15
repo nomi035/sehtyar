@@ -1,6 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { BaseEntity } from "base.entity";
 import { Appointment } from "src/appointments/entities/appointment.entity";
+import { Availability } from "src/availability/entities/availability.entity";
 import { User } from "src/users/entities/user.entity";
 import { Column, Entity, JoinColumn, OneToMany, OneToOne } from "typeorm";
 
@@ -65,6 +66,9 @@ export class DoctorProfile extends BaseEntity {
 
     @OneToMany(() => Appointment, (appointment) => appointment.doctor)
     appointments: Appointment[];
+
+    @OneToMany(() => Availability, (availability) => availability.doctor)
+    availabilities: Availability[];
 
 }
 
