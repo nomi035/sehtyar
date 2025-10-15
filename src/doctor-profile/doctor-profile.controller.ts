@@ -1,15 +1,74 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  NotFoundException,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
 import { DoctorProfileService } from './doctor-profile.service';
 import { CreateDoctorProfileDto } from './dto/create-doctor-profile.dto';
 import { UpdateDoctorProfileDto } from './dto/update-doctor-profile.dto';
+import { UsersService } from 'src/users/users.service';
+import { CreateUserDto } from 'src/users/dto/create-user.dto';
+import { CreateDoctorWithUserDto } from './dto/create-doctor-with-user.dto';
+import { ApiBody } from '@nestjs/swagger';
+import { DataSource } from 'typeorm';
+import { FileService } from 'src/file-upload/file-upload.service';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @Controller('doctor-profile')
 export class DoctorProfileController {
-  constructor(private readonly doctorProfileService: DoctorProfileService) {}
+  constructor(
+    private readonly userService: UsersService,
+    private readonly doctorProfileService: DoctorProfileService,
+    private readonly fileService: FileService,
+    private readonly dataSource: DataSource
+  ) {}
 
   @Post()
-  create(@Body() createDoctorProfileDto: CreateDoctorProfileDto) {
-    return this.doctorProfileService.create(createDoctorProfileDto);
+  @UseInterceptors(FileInterceptor('file')) 
+  @ApiBody({ type: CreateDoctorWithUserDto })
+  async create(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() createDoctorWithUserDto: CreateDoctorWithUserDto,
+  ) {
+    const queryRunner = this.dataSource.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+
+    try {
+      const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
+      if (userExist) {
+        throw new NotFoundException('User already exists');
+      }
+
+      const user = await this.userService.create(createDoctorWithUserDto.user);
+
+      let profilePicUrl = '';
+      if (file) {
+        const uploadResult = await this.fileService.upload(file.buffer, file.originalname);
+        profilePicUrl = uploadResult;
+      }
+
+      const doctorProfile = await this.doctorProfileService.create({
+        ...createDoctorWithUserDto.doctorProfile,
+        userId: user.id,
+        profilePic: profilePicUrl,
+      });
+
+      await queryRunner.commitTransaction();
+      return doctorProfile;
+    } catch (error) {
+      await queryRunner.rollbackTransaction();
+      throw error;
+    } finally {
+      await queryRunner.release();
+    }
   }
 
   @Get()
@@ -18,17 +77,20 @@ export class DoctorProfileController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: number) {
     return this.doctorProfileService.findOne(+id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateDoctorProfileDto: UpdateDoctorProfileDto) {
+  update(
+    @Param('id') id: number,
+    @Body() updateDoctorProfileDto: UpdateDoctorProfileDto,
+  ) {
     return this.doctorProfileService.update(+id, updateDoctorProfileDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  remove(@Param('id') id: number) {
     return this.doctorProfileService.remove(+id);
   }
 }

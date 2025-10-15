@@ -1,26 +1,33 @@
 import { Injectable } from '@nestjs/common';
 import { CreatePatientProfileDto } from './dto/create-patient-profile.dto';
 import { UpdatePatientProfileDto } from './dto/update-patient-profile.dto';
+import { PatientProfile } from './entities/patient-profile.entity';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class PatientProfileService {
-  create(createPatientProfileDto: CreatePatientProfileDto) {
-    return 'This action adds a new patientProfile';
+  constructor(
+    @InjectRepository(PatientProfile)
+    private readonly patientProfileRepository: Repository<PatientProfile>,
+  ) {}
+  async create(createPatientProfileDto: CreatePatientProfileDto) {
+    return this.patientProfileRepository.save(createPatientProfileDto);
   }
 
   findAll() {
-    return `This action returns all patientProfile`;
+    return this.patientProfileRepository.find();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} patientProfile`;
+    return this.patientProfileRepository.find({ where: { id }, relations: ["user"] });
   }
 
   update(id: number, updatePatientProfileDto: UpdatePatientProfileDto) {
-    return `This action updates a #${id} patientProfile`;
+    return this.patientProfileRepository.update(id, updatePatientProfileDto);
   }
 
   remove(id: number) {
-    return `This action removes a #${id} patientProfile`;
+    return this.patientProfileRepository.delete(id);
   }
 }
