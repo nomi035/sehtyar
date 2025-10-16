@@ -23,6 +23,16 @@ export class DoctorProfileService {
     return this.doctorProfileRepository.findOne({ where: { id }, relations: ["user"] });
   }
 
+  async findDoctorByUserId(userId: number):Promise<DoctorProfile >{
+
+    const doctor= await this.doctorProfileRepository.findOne({
+      where:{
+        userId
+      }
+    })
+        return doctor!
+    
+  }
   update(id: number, updateDoctorProfileDto: UpdateDoctorProfileDto) {
     return this.doctorProfileRepository.update(id, updateDoctorProfileDto);
   }

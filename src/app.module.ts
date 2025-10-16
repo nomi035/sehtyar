@@ -22,7 +22,7 @@ import { AvailabilityModule } from './availability/availability.module';
     database: process.env.DB_NAME,
     username: process.env.DB_USER ,
     password: process.env.DB_PASSWORD,
-    url:process.env.DATABASE_URL,
+    url:process.env.database_url,
     autoLoadEntities: true,
     synchronize: true,
     //  ssl: {

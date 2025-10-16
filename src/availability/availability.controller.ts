@@ -2,14 +2,19 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { AvailabilityService } from './availability.service';
 import { CreateAvailabilityDto } from './dto/create-availability.dto';
 import { UpdateAvailabilityDto } from './dto/update-availability.dto';
+import { currentUser } from 'src/decorators/currentUser';
+import { DoctorProfileService } from 'src/doctor-profile/doctor-profile.service';
 
 @Controller('availability')
 export class AvailabilityController {
-  constructor(private readonly availabilityService: AvailabilityService) {}
+  constructor(private readonly availabilityService: AvailabilityService,
+    private readonly doctorService:DoctorProfileService
+  ) {}
 
   @Post()
-  create(@Body() createAvailabilityDto: CreateAvailabilityDto) {
-    return this.availabilityService.create(createAvailabilityDto);
+  async create(@Body() createAvailabilityDto: CreateAvailabilityDto,@currentUser()user:any) {
+    const doctor=await this.doctorService.findDoctorByUserId(user.userId)
+    return this.availabilityService.create({...createAvailabilityDto,doctorId:doctor.id});
   }
 
   @Get()

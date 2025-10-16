@@ -11,5 +11,6 @@ import { FileUploadModule } from 'src/file-upload/file-upload.module';
   imports: [TypeOrmModule.forFeature([DoctorProfile,User]), UsersModule,FileUploadModule],
   controllers: [DoctorProfileController],
   providers: [DoctorProfileService],
+  exports:[DoctorProfileService]
 })
 export class DoctorProfileModule {}

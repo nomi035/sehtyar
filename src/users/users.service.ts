@@ -25,6 +25,7 @@ export class UsersService {
   findOne(id: number) {
     return this.usersRepository.findOne({ where: { id } });
   }
+ 
 
   update(id: number, updateUserDto: UpdateUserDto) {
     return this.usersRepository.update(id, updateUserDto);
