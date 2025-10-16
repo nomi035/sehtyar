@@ -1,26 +1,30 @@
 import { Injectable } from '@nestjs/common';
 import { CreateReceptionistProfileDto } from './dto/create-receptionist-profile.dto';
 import { UpdateReceptionistProfileDto } from './dto/update-receptionist-profile.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { ReceptionistProfile } from './entities/receptionist-profile.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class ReceptionistProfileService {
+  @InjectRepository(ReceptionistProfile) private receptionistProfileRepository: Repository<ReceptionistProfile>
   create(createReceptionistProfileDto: CreateReceptionistProfileDto) {
-    return 'This action adds a new receptionistProfile';
+    return this.receptionistProfileRepository.save(createReceptionistProfileDto);
   }
-
+  
   findAll() {
-    return `This action returns all receptionistProfile`;
+    return this.receptionistProfileRepository.find({relations:['user']});
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} receptionistProfile`;
+    return this.receptionistProfileRepository.findOne({ where: { id },relations:["user"] });
   }
 
   update(id: number, updateReceptionistProfileDto: UpdateReceptionistProfileDto) {
-    return `This action updates a #${id} receptionistProfile`;
+    return this.receptionistProfileRepository.update(id, updateReceptionistProfileDto);
   }
 
   remove(id: number) {
-    return `This action removes a #${id} receptionistProfile`;
+    return this.receptionistProfileRepository.delete(id);
   }
 }

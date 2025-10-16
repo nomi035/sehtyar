@@ -2,6 +2,7 @@ import { BaseEntity } from 'base.entity';
 import { Appointment } from 'src/appointments/entities/appointment.entity';
 import { DoctorProfile } from 'src/doctor-profile/entities/doctor-profile.entity';
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
+import { ReceptionistProfile } from 'src/receptionist-profile/entities/receptionist-profile.entity';
 import { Column, Entity, OneToMany, OneToOne } from 'typeorm';
 
 export enum Genders {
@@ -45,7 +46,15 @@ export class User extends BaseEntity {
   })
   patientProfile: PatientProfile;
 
-
   // @OneToMany(() => Appointment, (appointment) => appointment.bookedBy,{cascade:true})
   //  appointments: Appointment[];
+
+  @OneToOne(
+    () => ReceptionistProfile,
+    (receptionistProfile) => receptionistProfile.user,
+    {
+      cascade: true,
+    },
+  )
+  receptionistProfile: ReceptionistProfile;
 }
