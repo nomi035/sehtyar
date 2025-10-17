@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-
+import { AvailabilityType, SlotType } from "../availability.enum";
 export class CreateAvailabilityDto {
 
     @ApiProperty()
@@ -10,6 +10,12 @@ export class CreateAvailabilityDto {
 
     @ApiProperty()
     endTime: string;
+
+    @ApiProperty({default:AvailabilityType.CLINIC})
+    availabilityType: AvailabilityType;
+
+    @ApiProperty({default:SlotType.MORNING})
+    slotType: SlotType;
 
     @ApiProperty()
     doctorId: number;
