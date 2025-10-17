@@ -1,9 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { AvailabilityService } from './availability.service';
 import { CreateAvailabilityDto } from './dto/create-availability.dto';
 import { UpdateAvailabilityDto } from './dto/update-availability.dto';
 import { currentUser } from 'src/decorators/currentUser';
 import { DoctorProfileService } from 'src/doctor-profile/doctor-profile.service';
+import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
+import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('availability')
 export class AvailabilityController {
@@ -12,9 +15,15 @@ export class AvailabilityController {
   ) {}
 
   @Post()
-  async create(@Body() createAvailabilityDto: CreateAvailabilityDto,@currentUser()user:any) {
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  async create(@Body() createAvailabilityDto: CreateAvailabilityDto[],@currentUser()user:any) {
     const doctor=await this.doctorService.findDoctorByUserId(user.userId)
-    return this.availabilityService.create({...createAvailabilityDto,doctorId:doctor.id});
+     const availabilitiesWithDoctor = createAvailabilityDto.map(dto => ({
+    ...dto,
+    doctorId: doctor.id,
+  }));
+    return this.availabilityService.create(availabilitiesWithDoctor);
   }
 
   @Get()

@@ -10,7 +10,7 @@ export class AvailabilityService {
   constructor(
     @InjectRepository(Availability) private availabilityRepository: Repository<Availability>,
   ) {}
-  async create(createAvailabilityDto: CreateAvailabilityDto) {
+  async create(createAvailabilityDto: CreateAvailabilityDto[]) {
     return this.availabilityRepository.save(createAvailabilityDto);
   }
 

@@ -36,6 +36,7 @@ import { AvailabilityModule } from './availability/availability.module';
      PatientProfileModule,
      AppointmentsModule,
      AvailabilityModule,
+     AuthModule
     
   ],
   controllers: [AppController],
