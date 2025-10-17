@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Query } from '@nestjs/common';
 import { AvailabilityService } from './availability.service';
 import { CreateAvailabilityDto } from './dto/create-availability.dto';
 import { UpdateAvailabilityDto } from './dto/update-availability.dto';
@@ -7,6 +7,7 @@ import { DoctorProfileService } from 'src/doctor-profile/doctor-profile.service'
 import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { AvailabilityType } from './availability.enum'
 
 @Controller('availability')
 export class AvailabilityController {
@@ -27,9 +28,11 @@ export class AvailabilityController {
   }
 
   @Get()
-  findAll() {
-    return this.availabilityService.findAll();
+  findAll(@Query('availabilityType') availabilityType?: string) {
+    const type = availabilityType as AvailabilityType | undefined;
+    return this.availabilityService.findAll(type);
   }
+
 
   @Get(':id')
   findOne(@Param('id') id: string) {

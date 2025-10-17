@@ -4,6 +4,7 @@ import { UpdateAvailabilityDto } from './dto/update-availability.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Availability } from './entities/availability.entity';
 import { Repository } from 'typeorm';
+import { AvailabilityType } from './availability.enum';
 
 @Injectable()
 export class AvailabilityService {
@@ -14,9 +15,15 @@ export class AvailabilityService {
     return this.availabilityRepository.save(createAvailabilityDto);
   }
 
-  async findAll() {
-    return this.availabilityRepository.find();
-  }
+  async findAll(availabilityType?: AvailabilityType) {
+    if (availabilityType) {
+      return this.availabilityRepository.find({
+        where: { availabilityType },
+      });
+    }
+  return this.availabilityRepository.find();
+}
+
 
   async findOne(id: number) {
     return this.availabilityRepository.findOneBy({ id });
