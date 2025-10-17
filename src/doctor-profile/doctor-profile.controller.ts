@@ -20,6 +20,7 @@ import { ApiBody } from '@nestjs/swagger';
 import { DataSource } from 'typeorm';
 import { FileService } from 'src/file-upload/file-upload.service';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { UserRole } from 'src/users/enum/user.enum';
 
 @Controller('doctor-profile')
 export class DoctorProfileController {
@@ -47,7 +48,7 @@ export class DoctorProfileController {
         throw new NotFoundException('User already exists');
       }
 
-      const user = await this.userService.create(createDoctorWithUserDto.user);
+      const user = await this.userService.create({...createDoctorWithUserDto.user,role: UserRole.DOCTOR});
 
       let profilePicUrl = '';
       if (file) {
