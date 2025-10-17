@@ -23,10 +23,12 @@ export class AuthService {
 
   async assignToken(user: any) {
 
-    const payload = { username: user.email, userId: user.id };
+    const payload = { username: user.email, userId: user.id,role:user.role };
     return {
       access_token: this.jwtService.sign(payload),
       id: payload.userId,
+      role: payload.role,
+      email:payload.username  
     };
   }
 }

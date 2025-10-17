@@ -4,6 +4,7 @@ import { DoctorProfile } from 'src/doctor-profile/entities/doctor-profile.entity
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
 import { ReceptionistProfile } from 'src/receptionist-profile/entities/receptionist-profile.entity';
 import { Column, Entity, OneToMany, OneToOne } from 'typeorm';
+import { UserRole } from '../enum/user.enum';
 
 export enum Genders {
   MALE = 'male',
@@ -32,6 +33,9 @@ export class User extends BaseEntity {
 
   @Column({ nullable: true })
   password: string;
+
+  @Column({nullable:true})
+  role:UserRole
 
 
   @OneToOne(() => DoctorProfile, (doctorProfile) => doctorProfile.user, {
