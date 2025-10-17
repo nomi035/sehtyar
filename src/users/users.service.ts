@@ -12,9 +12,7 @@ export class UsersService {
   ){}
   create(createUserDto: CreateUserDto) {
 
-    if(createUserDto.password !== createUserDto.confirmPassword){
-      throw new HttpException("Password and Confirm Password do not match", 400);
-    }
+   
     return this.usersRepository.save(createUserDto);
   }
 

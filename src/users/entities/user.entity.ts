@@ -33,8 +33,6 @@ export class User extends BaseEntity {
   @Column({ nullable: true })
   password: string;
 
-  @Column({ nullable: true })
-  confirmPassword: string;
 
   @OneToOne(() => DoctorProfile, (doctorProfile) => doctorProfile.user, {
     cascade: true,

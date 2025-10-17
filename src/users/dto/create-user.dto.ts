@@ -24,9 +24,6 @@ export class CreateUserDto {
 
   @ApiProperty()
   password: string;
-
-  @ApiProperty()
-  confirmPassword: string;
   
 
 }
