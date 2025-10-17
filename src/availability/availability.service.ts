@@ -15,13 +15,14 @@ export class AvailabilityService {
     return this.availabilityRepository.save(createAvailabilityDto);
   }
 
-  async findAll(availabilityType?: AvailabilityType) {
-    if (availabilityType) {
-      return this.availabilityRepository.find({
-        where: { availabilityType },
-      });
-    }
-  return this.availabilityRepository.find();
+async findAll(availabilityType?: AvailabilityType) {
+  const where: any = { isActive: true }; 
+
+  if (availabilityType) {
+    where.availabilityType = availabilityType;
+  }
+
+  return this.availabilityRepository.find({ where });
 }
 
 
@@ -38,4 +39,6 @@ export class AvailabilityService {
    return await this.availabilityRepository.delete(id);
     
   }
+
+
 }

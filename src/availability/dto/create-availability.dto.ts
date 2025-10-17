@@ -17,6 +17,8 @@ export class CreateAvailabilityDto {
     @ApiProperty({default:SlotType.MORNING})
     slotType: SlotType;
 
+    @ApiProperty({required:false})
+    isActive?: boolean;
     @ApiProperty()
     doctorId: number;
 }

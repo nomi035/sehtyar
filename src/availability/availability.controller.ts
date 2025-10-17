@@ -48,4 +48,5 @@ export class AvailabilityController {
   remove(@Param('id') id: string) {
     return this.availabilityService.remove(+id);
   }
+  
 }
