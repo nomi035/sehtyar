@@ -1,8 +1,9 @@
 import { BaseEntity } from 'base.entity';
 import { DoctorProfile } from 'src/doctor-profile/entities/doctor-profile.entity';
+import { MedicalHistory } from 'src/medical-history/entities/medical-history.entity';
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
 import { User } from 'src/users/entities/user.entity';
-import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
 
 export enum AppointmentStatus {
   PENDING = 'pending',
@@ -73,9 +74,13 @@ export class Appointment extends BaseEntity {
   @JoinColumn()
   patient: PatientProfile;
 
-  @ManyToOne(() => PatientProfile, (pateint) => pateint.appointments, {
-    nullable: true,
-  })
-  @JoinColumn()
-  bookedBy: PatientProfile;
+  // @ManyToOne(() => PatientProfile, (pateint) => pateint.appointments, {
+  //   nullable: true,
+  // })
+  // @JoinColumn()
+  // bookedBy: PatientProfile;
+
+@OneToMany(() => MedicalHistory, (history) => history.appointment)
+medicalHistories: MedicalHistory[];
+
 }

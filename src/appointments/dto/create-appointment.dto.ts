@@ -37,6 +37,6 @@ export class CreateAppointmentDto {
   @ApiProperty()
   patientId: number;
 
-  @ApiProperty()
-  bookedById: number;
+  // @ApiProperty()
+  // bookedById: number;
 }

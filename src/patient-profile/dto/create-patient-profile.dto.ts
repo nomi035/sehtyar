@@ -1,19 +1,30 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { BloodGroups } from "../entities/patient-profile.entity";
-import { User } from "src/users/entities/user.entity";
 
 export class CreatePatientProfileDto {
+  @ApiProperty({ required: false })
+  profilePic?: string;
 
-    @ApiProperty()
-    dateOfBirth: string;
+  @ApiProperty({ required: false })
+  dateOfBirth?: string;
+  
+  @ApiProperty({ required: false })
+  age?: string;
 
-    @ApiProperty()
-    age: string;
+  @ApiProperty({ required: false })
+  bloodGroup?: string;
 
-    @ApiProperty()
-    bloodGroup: BloodGroups;
+  @ApiProperty({ required: false })
+  userId?: number;
 
-    @ApiProperty()
-    userId: number;
+  @ApiProperty({ required: false })
+  height?: string;
 
+  @ApiProperty({ required: false })
+  weight?: string;
+
+  @ApiProperty({ type: [String], required: false })
+  allergies?: string[];
+
+  @ApiProperty({ required: false })
+  emergencyContact?: string;
 }
