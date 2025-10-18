@@ -18,7 +18,7 @@ export class MedicalHistoryService {
   findAll() {
     return this.medicalHistoryRepository.find();
   }
-
+  //get byid
   findOne(id: number) {
     return this.medicalHistoryRepository.findOne({where:{id},relations:['patient','appointment']});
   }
