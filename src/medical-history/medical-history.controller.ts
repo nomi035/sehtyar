@@ -31,4 +31,9 @@ export class MedicalHistoryController {
   remove(@Param('id') id: string) {
     return this.medicalHistoryService.remove(+id);
   }
+
+  @Get('patient/:patientId')
+  getByPatientId(@Param('patientId') patientId: string) {
+    return this.medicalHistoryService.getMedicalHistoriesByPatientId(+patientId);
+  }
 }

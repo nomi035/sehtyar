@@ -18,7 +18,6 @@ export class MedicalHistoryService {
   findAll() {
     return this.medicalHistoryRepository.find();
   }
-  //get byid
   findOne(id: number) {
     return this.medicalHistoryRepository.findOne({where:{id},relations:['patient','appointment']});
   }
@@ -29,5 +28,12 @@ export class MedicalHistoryService {
 
   remove(id: number) {
     return this.medicalHistoryRepository.delete(id);
+  }
+
+  getMedicalHistoriesByPatientId(patientId: number) {
+    return this.medicalHistoryRepository.find({
+      where: { patientId },
+      relations: ['appointment'],
+    });
   }
 }
