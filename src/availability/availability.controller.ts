@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Query } f
 import { AvailabilityService } from './availability.service';
 import { CreateAvailabilityDto } from './dto/create-availability.dto';
 import { UpdateAvailabilityDto } from './dto/update-availability.dto';
+import {ToggleDayAvailabilityDto} from './dto/toggle-day-availability.dto';
 import { currentUser } from 'src/decorators/currentUser';
 import { DoctorProfileService } from 'src/doctor-profile/doctor-profile.service';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
@@ -28,9 +29,9 @@ export class AvailabilityController {
   }
 
   @Get()
-  findAll(@Query('availabilityType') availabilityType?: string) {
+  findAll(@Query('availabilityType') availabilityType?: string,@Query('doctorId') doctorId?:string) {
     const type = availabilityType as AvailabilityType | undefined;
-    return this.availabilityService.findAll(type);
+    return this.availabilityService.findAll(type,doctorId);
   }
 
 
@@ -43,7 +44,16 @@ export class AvailabilityController {
   update(@Param('id') id: string, @Body() updateAvailabilityDto: UpdateAvailabilityDto) {
     return this.availabilityService.update(+id, updateAvailabilityDto);
   }
-
+@Patch('toggle/day')
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard)
+async toggleDayAvailability(
+  @Body() body: ToggleDayAvailabilityDto,
+  @currentUser() user: any
+) {
+  const doctor = await this.doctorService.findDoctorByUserId(user.userId);
+  return this.availabilityService.toggleDayAvailability(doctor.id, body.dayOfWeek, body.isActive);
+}
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.availabilityService.remove(+id);

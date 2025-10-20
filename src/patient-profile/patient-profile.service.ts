@@ -21,6 +21,7 @@ export class PatientProfileService {
 
   findOne(id: number) {
     return this.patientProfileRepository.findOne({ where: { id }, relations: ["user"] });
+
   }
 
   update(id: number, updatePatientProfileDto: UpdatePatientProfileDto) {

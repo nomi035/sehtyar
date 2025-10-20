@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { CreateDoctorProfileDto } from './dto/create-doctor-profile.dto';
 import { UpdateDoctorProfileDto } from './dto/update-doctor-profile.dto';
+import {FilterDoctorDto} from './dto/filter-doctor.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DoctorProfile } from './entities/doctor-profile.entity';
+
 import { Repository } from 'typeorm';
 import { User } from 'src/users/entities/user.entity';
 
@@ -33,6 +35,18 @@ export class DoctorProfileService {
         return doctor!
     
   }
+  async filterBySplecialization({specialization,city}:FilterDoctorDto){
+    const query=this.doctorProfileRepository.createQueryBuilder('doctor').leftJoinAndSelect('doctor.user','user');
+    if(specialization){
+   query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
+    }
+     if (city) {
+   query.andWhere('LOWER(user.city) = LOWER(:city)', { city });
+
+  }
+
+    return query.getMany();
+  } 
   update(id: number, updateDoctorProfileDto: UpdateDoctorProfileDto) {
     return this.doctorProfileRepository.update(id, updateDoctorProfileDto);
   }

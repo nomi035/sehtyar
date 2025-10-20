@@ -9,6 +9,7 @@ import {
   NotFoundException,
   UseInterceptors,
   UploadedFile,
+  Query,
 } from '@nestjs/common';
 import { DoctorProfileService } from './doctor-profile.service';
 import { CreateDoctorProfileDto } from './dto/create-doctor-profile.dto';
@@ -16,6 +17,7 @@ import { UpdateDoctorProfileDto } from './dto/update-doctor-profile.dto';
 import { UsersService } from 'src/users/users.service';
 import { CreateUserDto } from 'src/users/dto/create-user.dto';
 import { CreateDoctorWithUserDto } from './dto/create-doctor-with-user.dto';
+import { FilterDoctorDto } from './dto/filter-doctor.dto';
 import { ApiBody } from '@nestjs/swagger';
 import { DataSource } from 'typeorm';
 import { FileService } from 'src/file-upload/file-upload.service';
@@ -76,7 +78,10 @@ export class DoctorProfileController {
   findAll() {
     return this.doctorProfileService.findAll();
   }
-
+@Get('specialization')
+async filterBySpecialization(@Query() filters:FilterDoctorDto){
+  return this.doctorProfileService.filterBySplecialization(filters);
+}
   @Get(':id')
   findOne(@Param('id') id: number) {
     return this.doctorProfileService.findOne(+id);
