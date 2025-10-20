@@ -48,9 +48,6 @@ export class PatientProfile extends BaseEntity {
   @JoinColumn({ name: 'userId' })
   user: User;
 
-  @OneToMany(() => Appointment, (appointment) => appointment.patient)
-  appointments: Appointment[];
-
   @OneToMany(() => MedicalHistory, (medicalHistory) => medicalHistory.patient)
   medicalHistories: MedicalHistory[];
 

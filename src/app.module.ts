@@ -40,7 +40,7 @@ import { PreviousHistoryModule } from './previous-history/previous-history.modul
      AvailabilityModule,
      AuthModule,
      MedicalHistoryModule,
-     PreviousHistoryModule
+     PreviousHistoryModule,
     
   ],
   controllers: [AppController],

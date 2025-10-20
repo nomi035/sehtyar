@@ -48,9 +48,7 @@ export class User extends BaseEntity {
   })
   patientProfile: PatientProfile;
 
-  // @OneToMany(() => Appointment, (appointment) => appointment.bookedBy,{cascade:true})
-  //  appointments: Appointment[];
-
+  
   @OneToOne(
     () => ReceptionistProfile,
     (receptionistProfile) => receptionistProfile.user,
@@ -59,4 +57,11 @@ export class User extends BaseEntity {
     },
   )
   receptionistProfile: ReceptionistProfile;
+
+  @OneToMany(() => Appointment, (appointment) => appointment.user,{
+      cascade: true,
+    })
+  appointments: Appointment[];
+
 }
+

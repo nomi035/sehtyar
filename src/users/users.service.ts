@@ -29,10 +29,27 @@ export class UsersService {
     return this.usersRepository.update(id, updateUserDto);
   }
 
-  remove(id: number) {
-     this.usersRepository.delete(id);
-     return {message: "User deleted successfully"};
+  async remove(id: number) {
+  const user = await this.usersRepository.findOne({ where: { id } });
+
+  if (!user) {
+    return { message: `User with ID ${id} not found.` };
   }
+
+  try {
+    await this.usersRepository.delete(id);
+    return { message: `User with ID ${id} deleted successfully.` };
+  } catch (error) {
+    if (error.code === '23503') {
+      return {
+        message: `Cannot delete user with ID ${id} because it is linked to other records (e.g., appointments).`,
+      };
+    }
+
+    return { message: 'Something went wrong while deleting the user.' };
+  }
+}
+
 
   async findOneByEmail(email: string){
     return this.usersRepository.findOne({ where: { email } });

@@ -13,6 +13,7 @@ import { JwtStrategy } from './strategy/jwt.strategy';
   }),UsersModule],
   controllers: [AuthController],
   providers: [AuthService,JwtStrategy],
+  exports:[AuthService]
   
 })
 export class AuthModule {}

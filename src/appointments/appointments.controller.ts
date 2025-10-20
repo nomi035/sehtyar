@@ -1,15 +1,51 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { UpdateAppointmentDto } from './dto/update-appointment.dto';
+import { UsersService } from 'src/users/users.service';
+import { AuthService } from 'src/auth/auth.service';
+import { UserRole } from 'src/users/enum/user.enum';
+import { Genders } from 'src/users/entities/user.entity';
 
 @Controller('appointments')
 export class AppointmentsController {
-  constructor(private readonly appointmentsService: AppointmentsService) {}
+  constructor(private readonly appointmentsService: AppointmentsService,
+    private readonly usersService: UsersService,
+        private readonly authService: AuthService,
+  ) {}
+  
 
   @Post()
-  create(@Body() createAppointmentDto: CreateAppointmentDto) {
-    return this.appointmentsService.create(createAppointmentDto);
+  async create(@Body() createAppointmentDto: CreateAppointmentDto) {
+    if(createAppointmentDto.userId)
+    {
+
+      return this.appointmentsService.create(createAppointmentDto);
+    }
+    else
+    {
+  const userExsists =  await this.usersService.findOneByEmail(createAppointmentDto.email||"");
+  if(userExsists){
+    throw new HttpException('user already exsists',400);
+  }
+
+const newUser = await this.usersService.create({
+  email: createAppointmentDto.email,
+  password: '123456',
+  role: UserRole.PATIENT,
+  fullName: 'Patient User',
+  gender: Genders.MALE,
+  country: '',
+  city: '',
+  phoneNumber: createAppointmentDto.phoneNumber || '0000000000',
+});
+
+
+  const token = await this.authService.assignToken(newUser);
+const appointments = await this.appointmentsService.create({...createAppointmentDto,userId:newUser.id});
+return {token, appointment: appointments};
+
+    }
   }
 
   @Get()
