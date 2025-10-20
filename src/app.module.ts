@@ -11,6 +11,7 @@ import { PatientProfileModule } from './patient-profile/patient-profile.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { AvailabilityModule } from './availability/availability.module';
 import { MedicalHistoryModule } from './medical-history/medical-history.module';
+import { PreviousHistoryModule } from './previous-history/previous-history.module';
 
 
 @Module({
@@ -38,7 +39,8 @@ import { MedicalHistoryModule } from './medical-history/medical-history.module';
      AppointmentsModule,
      AvailabilityModule,
      AuthModule,
-     MedicalHistoryModule
+     MedicalHistoryModule,
+     PreviousHistoryModule
     
   ],
   controllers: [AppController],
