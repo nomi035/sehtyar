@@ -13,6 +13,9 @@ export class CreateAppointmentDto {
   @ApiProperty()
   phoneNumber?: string;
 
+  @ApiProperty()
+  email:string;
+
   @ApiProperty({default:PaymentMethod.CASH})
   paymentMethod: PaymentMethod;
 
@@ -35,7 +38,7 @@ export class CreateAppointmentDto {
   doctorId: number;
 
   @ApiProperty()
-  patientId: number;
+  userId: number;
 
   // @ApiProperty()
   // bookedById: number;

@@ -30,6 +30,8 @@ export class Appointment extends BaseEntity {
 
   @Column({ nullable: true })
   phoneNumber: string;
+   @Column({ nullable: true })
+  email: string;
 
   @Column({ type: 'enum', enum: PaymentMethod })
   paymentMethod: PaymentMethod;
@@ -57,7 +59,7 @@ export class Appointment extends BaseEntity {
   appointmentFor: AppointmentFor;
 
   @Column({ nullable: true })
-  patientId: number;
+  userId: number;
 
   @Column({ nullable: true })
   doctorId: number;
@@ -68,11 +70,11 @@ export class Appointment extends BaseEntity {
   @JoinColumn()
   doctor: DoctorProfile;
 
-  @ManyToOne(() => PatientProfile, (patient) => patient.appointments, {
-    nullable: true,
+  @ManyToOne(() => User, (user) => user.appointments, {
+    nullable: true,onDelete: 'CASCADE',
   })
   @JoinColumn()
-  patient: PatientProfile;
+  user: User;
 
   // @ManyToOne(() => PatientProfile, (pateint) => pateint.appointments, {
   //   nullable: true,
