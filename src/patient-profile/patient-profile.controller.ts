@@ -13,7 +13,6 @@ import { UpdatePatientProfileDto } from './dto/update-patient-profile.dto';
 import { ApiBody } from '@nestjs/swagger';
 import { UsersService } from 'src/users/users.service';
 import { CreatePatientProfileDto } from './dto/create-patient-profile.dto';
-import { CreatePatientWithUserDto } from './dto/create-pateint-with-user.dto';
 import { DataSource } from 'typeorm';
 
 @Controller('patient-profile')
@@ -24,30 +23,8 @@ export class PatientProfileController {
     private readonly dataSource: DataSource
   ) {}
 @Post()
-@ApiBody({ type: CreatePatientWithUserDto })
-async create(@Body() createPatientWithUserDto: CreatePatientWithUserDto) {
-  const queryRunner = this.dataSource.createQueryRunner();
-
-  await queryRunner.connect();
-  await queryRunner.startTransaction();
-  const userExist = await this.userService.findOneByEmail(createPatientWithUserDto.user.email);
-  if (userExist) {
-    throw new HttpException('User already exists', 400);
-  }
-  try {
-    const user = await this.userService.create(createPatientWithUserDto.user);
-    const patientProfile = await this.patientProfileService.create({
-      ...createPatientWithUserDto.patientProfile,
-      userId: user.id,
-    });
-    await queryRunner.commitTransaction();
-    return patientProfile;
-  } catch (error) {
-    await queryRunner.rollbackTransaction();
-    throw error;
-  } finally {
-    await queryRunner.release();
-  }
+async create(@Body() createPatientWithUserDto:CreatePatientProfileDto) {
+  return await this.patientProfileService.create(createPatientWithUserDto);
 }
 
 

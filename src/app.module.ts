@@ -10,6 +10,7 @@ import { ReceptionistProfileModule } from './receptionist-profile/receptionist-p
 import { PatientProfileModule } from './patient-profile/patient-profile.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { AvailabilityModule } from './availability/availability.module';
+import { MedicalHistoryModule } from './medical-history/medical-history.module';
 
 
 @Module({
@@ -36,7 +37,8 @@ import { AvailabilityModule } from './availability/availability.module';
      PatientProfileModule,
      AppointmentsModule,
      AvailabilityModule,
-     AuthModule
+     AuthModule,
+     MedicalHistoryModule
     
   ],
   controllers: [AppController],
