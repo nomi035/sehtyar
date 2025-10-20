@@ -28,9 +28,9 @@
     enum: SlotType,
     default: SlotType.MORNING,
   })
-
-
   slotType: SlotType;
+
+
 
     @ManyToOne(() => DoctorProfile , (doctor) => doctor.availabilities , { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'doctorId' })
