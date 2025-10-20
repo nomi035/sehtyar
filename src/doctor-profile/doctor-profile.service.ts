@@ -38,10 +38,10 @@ export class DoctorProfileService {
   async filterBySplecialization({specialization,city}:FilterDoctorDto){
     const query=this.doctorProfileRepository.createQueryBuilder('doctor').leftJoinAndSelect('doctor.user','user');
     if(specialization){
-      query.andWhere(':specialization=ANY(doctor.primarySpecialization)',{specialization})
+     query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
     }
      if (city) {
-    query.andWhere('LOWER(user.city) = LOWER(:city)', { city });
+      query.andWhere('LOWER(user.city) = LOWER(:city)', { city });
   }
 
     return query.getMany();

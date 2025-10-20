@@ -16,7 +16,7 @@ export class AvailabilityService {
   }
 
 async findAll(availabilityType?: AvailabilityType,doctorId?:string) {
-  const where: any = { isActive: true }; 
+  const where: any = { }; 
 
   if (availabilityType) {
     where.availabilityType = availabilityType;
