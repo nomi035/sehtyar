@@ -15,13 +15,15 @@ export class AvailabilityService {
     return this.availabilityRepository.save(createAvailabilityDto);
   }
 
-async findAll(availabilityType?: AvailabilityType) {
+async findAll(availabilityType?: AvailabilityType,doctorId?:string) {
   const where: any = { isActive: true }; 
 
   if (availabilityType) {
     where.availabilityType = availabilityType;
   }
-
+if(doctorId){
+  where.doctorId=doctorId;
+}
   return this.availabilityRepository.find({ where });
 }
 
@@ -34,7 +36,13 @@ async findAll(availabilityType?: AvailabilityType) {
     await this.availabilityRepository.update(id, updateAvailabilityDto);
     return this.findOne(id);
   }
-
+async toggleDayAvailability(doctorId:number,dayOfWeek:string,isActive:boolean){
+  await this.availabilityRepository.update(
+    { doctorId, dayOfWeek },
+    {isActive}
+  );
+  return this.availabilityRepository.find({where:{doctorId},order:{dayOfWeek:"ASC"}});
+}
   async remove(id: number) {
    return await this.availabilityRepository.delete(id);
     
