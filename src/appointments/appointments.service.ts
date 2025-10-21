@@ -29,4 +29,8 @@ export class AppointmentsService {
   remove(id: number) {
     return this.appointmentRepository.delete(id);
   }
+
+  async getDoctorAppointments(id:number){
+    return await this.appointmentRepository.find({where:{doctorId:id}})
+  }
 }
