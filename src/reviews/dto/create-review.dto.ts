@@ -1,8 +1,12 @@
-import {ApiProperty} from "@nestjs/swagger";
+import { ApiProperty } from "@nestjs/swagger";
+
 export class CreateReviewDto {
-    @ApiProperty()
-    Title: string;
-    
-    @ApiProperty()
-    Content: string;
+  @ApiProperty()
+  title: string;
+
+  @ApiProperty()
+  content: string;
+
+  @ApiProperty()
+  doctorId: number;
 }
