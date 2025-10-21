@@ -31,6 +31,11 @@ export class CreateDoctorProfileDto {
   @ApiProperty({ example: '10', required: false })
   yearsOfExperience?: string;
 
+  @ApiProperty({ example: '500', required: false })
+  FeesPerConsultation?: string;
+
+  @ApiProperty({ example: 'Experienced cardiologist with a passion for patient care.', required: false })
+  Description?: string;
   @ApiProperty({ type: [String], example: ['Cardiology', 'Internal Medicine'], required: false })
   primarySpecialization?: string[];
 

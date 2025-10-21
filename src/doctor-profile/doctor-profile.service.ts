@@ -17,13 +17,29 @@ export class DoctorProfileService {
   return await this.doctorProfileRepository.save(createDoctorProfileDto);
 }
 
-  findAll() {
-    return this.doctorProfileRepository.find({ relations: ['user','reviews','reviews.patient'] });
-  }
+ async findAll() {
+  const doctors = await this.doctorProfileRepository.find({
+    relations: ['user', 'reviews', 'reviews.patient'],
+  });
+  return doctors.map((doctor) => ({
+    ...doctor,
+    reviewCount: doctor.reviews ? doctor.reviews.length : 0,
+  }));
+}
 
-  findOne(id: number) {
-    return this.doctorProfileRepository.findOne({ where: { id },  relations: ['user', 'reviews', 'reviews.patient'] });
-  }
+ async findOne(id: number) {
+  const doctor = await this.doctorProfileRepository.findOne({
+    where: { id },
+    relations: ['user', 'reviews', 'reviews.patient'],
+  });
+
+  if (!doctor) return null;
+
+  return {
+    ...doctor,
+    reviewCount: doctor.reviews ? doctor.reviews.length : 0,
+  };
+}
 
   async findDoctorByUserId(userId: number):Promise<DoctorProfile >{
 
