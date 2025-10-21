@@ -44,6 +44,9 @@ export class DoctorProfile extends BaseEntity {
     @Column({nullable:true})
     yearsOfExperience : string;
 
+    @Column({nullable:true})
+    FeesPerConsultation : string;
+    
     @Column('text', { array: true ,nullable:true})
     primarySpecialization: string[]
     
