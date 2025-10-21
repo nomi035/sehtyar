@@ -31,6 +31,8 @@ export class AppointmentsService {
   }
 
   async getDoctorAppointments(id:number){
-    return await this.appointmentRepository.find({where:{doctorId:id}})
+    return await this.appointmentRepository.find({where:{doctorId:id},order:{
+      createdAt:'DESC'
+    }})
   }
 }
