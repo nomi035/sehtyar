@@ -25,6 +25,7 @@ export class CreateDoctorWithUserDto {
       profilePic: "https://example.com/profile.jpg",
       yearsOfExperience: 5,
         FeesPerConsultation: "500",
+        Description: "Experienced cardiologist with a passion for patient care.",
       primarySpecialization: ["cardiology", "Internal Medicine"],
       servicesTreatementOffered: ["ECG", "Angioplasty"],
       conditionTreatments: ["hypertension", "Diabetes"],

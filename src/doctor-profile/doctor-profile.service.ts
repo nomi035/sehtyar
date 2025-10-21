@@ -18,11 +18,11 @@ export class DoctorProfileService {
 }
 
   findAll() {
-    return this.doctorProfileRepository.find({ relations: ['user'] });
+    return this.doctorProfileRepository.find({ relations: ['user','reviews','reviews.patient'] });
   }
 
   findOne(id: number) {
-    return this.doctorProfileRepository.findOne({ where: { id }, relations: ["user"] });
+    return this.doctorProfileRepository.findOne({ where: { id },  relations: ['user', 'reviews', 'reviews.patient'] });
   }
 
   async findDoctorByUserId(userId: number):Promise<DoctorProfile >{
@@ -36,7 +36,8 @@ export class DoctorProfileService {
     
   }
   async filterBySplecialization({specialization,city}:FilterDoctorDto){
-    const query=this.doctorProfileRepository.createQueryBuilder('doctor').leftJoinAndSelect('doctor.user','user');
+    const query=this.doctorProfileRepository.createQueryBuilder('doctor').leftJoinAndSelect('doctor.user','user') .leftJoinAndSelect('doctor.reviews', 'reviews')
+    .leftJoinAndSelect('reviews.patient', 'patient');
     if(specialization){
    query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
     }

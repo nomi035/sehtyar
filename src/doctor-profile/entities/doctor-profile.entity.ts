@@ -3,6 +3,8 @@ import { BaseEntity } from "base.entity";
 import { Appointment } from "src/appointments/entities/appointment.entity";
 import { Availability } from "src/availability/entities/availability.entity";
 import { User } from "src/users/entities/user.entity";
+
+import { Review } from "src/reviews/entities/review.entity";
 import { Column, Entity, JoinColumn, OneToMany, OneToOne } from "typeorm";
 
 export enum Gender{
@@ -46,7 +48,10 @@ export class DoctorProfile extends BaseEntity {
 
     @Column({nullable:true})
     FeesPerConsultation : string;
-    
+
+    @Column({nullable:true})
+    Description : string;
+
     @Column('text', { array: true ,nullable:true})
     primarySpecialization: string[]
     
@@ -72,6 +77,9 @@ export class DoctorProfile extends BaseEntity {
 
     @OneToMany(() => Availability, (availability) => availability.doctor)
     availabilities: Availability[];
+
+      @OneToMany(() => Review, (review) => review.doctor)
+  reviews: Review[];
 
 }
 
