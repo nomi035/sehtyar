@@ -27,6 +27,7 @@ export class CreateDoctorProfileDto {
   @ApiProperty({ example: 'https://example.com/profile.jpg', required: false })
   profilePic?: string;
 
+
   @ApiProperty({ example: '10', required: false })
   yearsOfExperience?: string;
 

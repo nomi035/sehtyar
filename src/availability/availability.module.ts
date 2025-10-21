@@ -10,4 +10,4 @@ import { DoctorProfileModule } from 'src/doctor-profile/doctor-profile.module';
   controllers: [AvailabilityController],
   providers: [AvailabilityService],
 })
-export class AvailabilityModule {}
+  export class AvailabilityModule {}

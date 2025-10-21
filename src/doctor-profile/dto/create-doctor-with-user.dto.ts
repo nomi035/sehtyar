@@ -24,9 +24,12 @@ export class CreateDoctorWithUserDto {
     example: {
       profilePic: "https://example.com/profile.jpg",
       yearsOfExperience: 5,
+        FeesPerConsultation: "500",
       primarySpecialization: ["cardiology", "Internal Medicine"],
       servicesTreatementOffered: ["ECG", "Angioplasty"],
       conditionTreatments: ["hypertension", "Diabetes"],
+
+
       education: [
         {
           degreeName: "MBBS",

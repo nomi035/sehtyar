@@ -2,6 +2,7 @@ import { BaseEntity } from 'base.entity';
 import { Appointment } from 'src/appointments/entities/appointment.entity';
 import { MedicalHistory } from 'src/medical-history/entities/medical-history.entity';
 import { User } from 'src/users/entities/user.entity';
+import {Review} from "src/reviews/entities/review.entity";
 import { Column, Entity, JoinColumn, OneToMany, OneToOne } from 'typeorm';
 
 // export enum BloodGroups {
@@ -53,4 +54,8 @@ export class PatientProfile extends BaseEntity {
 
   @OneToOne(() => MedicalHistory, (medicalHistory) => medicalHistory.patient)
   previousHistories: MedicalHistory[];
+
+   @OneToMany(() => Review, (review) => review.patient)
+  reviews: Review[];
 }
+
