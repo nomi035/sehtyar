@@ -13,6 +13,7 @@ import { AvailabilityModule } from './availability/availability.module';
 import { MedicalHistoryModule } from './medical-history/medical-history.module';
 import { PreviousHistoryModule } from './previous-history/previous-history.module';
 import { ReviewsModule } from './reviews/reviews.module';
+import { HospitalModule } from './hospital/hospital.module';
 
 
 @Module({
@@ -43,6 +44,7 @@ import { ReviewsModule } from './reviews/reviews.module';
      MedicalHistoryModule,
      PreviousHistoryModule,
      ReviewsModule,
+     HospitalModule,
     
   ],
   controllers: [AppController],
