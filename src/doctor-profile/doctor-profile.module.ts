@@ -9,7 +9,7 @@ import { FileUploadModule } from 'src/file-upload/file-upload.module';
 import { PatientProfileModule } from 'src/patient-profile/patient-profile.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([DoctorProfile, User]), UsersModule, FileUploadModule, PatientProfileModule],
+  imports: [TypeOrmModule.forFeature([DoctorProfile, User]), UsersModule, FileUploadModule],
   controllers: [DoctorProfileController],
   providers: [DoctorProfileService],
   exports: [DoctorProfileService]

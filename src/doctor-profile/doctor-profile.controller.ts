@@ -36,7 +36,6 @@ export class DoctorProfileController {
     private readonly doctorProfileService: DoctorProfileService,
     private readonly fileService: FileService,
     private readonly dataSource: DataSource,
-    private readonly patientService: PatientProfileService
   ) { }
 
   @Post()
