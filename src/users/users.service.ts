@@ -51,18 +51,33 @@ export class UsersService {
   }
 
 
-  async findOneByEmail(email: string) {
-    return this.usersRepository.findOne({ where: { email } });
+  async findOneByEmail(email?: string,number?:string) {
+    return this.usersRepository.findOne({ where: [{
+      email
+    },
+  {
+    phoneNumber:email
+  }]
+
+      });
   }
-  async findPatientsByDoctorId(doctorId: number) {
+  async findPatientsByDoctorId(doctorId: number,userId:number) {
     return this.usersRepository.find({
-      where: {
+      where: [{
         appointments: {
           doctorId: doctorId
+        },
+        createdBy:{
+          id:userId
         }
-      },
+      }
+      
+    ],
       relations:{
         patientProfile:true
+      },
+      order:{
+        createdAt:'DESC'
       }
     });
   }

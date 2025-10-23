@@ -3,8 +3,9 @@ import { Appointment } from 'src/appointments/entities/appointment.entity';
 import { DoctorProfile } from 'src/doctor-profile/entities/doctor-profile.entity';
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
 import { ReceptionistProfile } from 'src/receptionist-profile/entities/receptionist-profile.entity';
-import { Column, Entity, OneToMany, OneToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from 'typeorm';
 import { UserRole } from '../enum/user.enum';
+
 
 export enum Genders {
   MALE = 'male',
@@ -62,6 +63,15 @@ export class User extends BaseEntity {
       cascade: true,
     })
   appointments: Appointment[];
+
+  @ManyToOne(() => User, {
+     nullable: true,onDelete: 'CASCADE',
+   })
+   @JoinColumn()
+   createdBy: User;
+
+    
+  
 
 }
 

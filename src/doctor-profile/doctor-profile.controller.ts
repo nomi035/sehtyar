@@ -109,6 +109,6 @@ export class DoctorProfileController {
   @Get('patients/only')
   async findDoctorPatients(@currentUser() user: any) {
     const doctor = await this.doctorProfileService.findDoctorByUserId(user.userId)
-    return await this.userService.findPatientsByDoctorId(doctor.id)
+    return await this.userService.findPatientsByDoctorId(doctor.id,user.userId)
   }
 }
