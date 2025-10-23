@@ -3,6 +3,7 @@ import { DoctorProfile } from 'src/doctor-profile/entities/doctor-profile.entity
 import { MedicalHistory } from 'src/medical-history/entities/medical-history.entity';
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
 import { User } from 'src/users/entities/user.entity';
+import { Prescription } from 'src/prescription/entities/prescription.entity';
 import { Column, Entity, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
 
 export enum AppointmentStatus {
@@ -84,5 +85,8 @@ export class Appointment extends BaseEntity {
 
 @OneToMany(() => MedicalHistory, (history) => history.appointment)
 medicalHistories: MedicalHistory[];
+
+  @OneToMany(() => Prescription, (prescription) => prescription.appointment)
+  prescriptions: Prescription[];
 
 }
