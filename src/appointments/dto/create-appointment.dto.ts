@@ -11,7 +11,7 @@ export class CreateAppointmentDto {
   patientName?: string;
 
   @ApiProperty()
-  phoneNumber?: string;
+  phoneNumber: string;
 
   @ApiProperty()
   email:string;

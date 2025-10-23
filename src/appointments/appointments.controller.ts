@@ -42,7 +42,7 @@ const newUser = await this.usersService.create({
   gender: Genders.MALE,
   country: '',
   city: '',
-  phoneNumber: createAppointmentDto.phoneNumber || '0000000000',
+  phoneNumber: createAppointmentDto.phoneNumber,
 });
 
 
