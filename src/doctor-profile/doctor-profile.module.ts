@@ -6,11 +6,12 @@ import { DoctorProfile } from './entities/doctor-profile.entity';
 import { User } from 'src/users/entities/user.entity';
 import { UsersModule } from 'src/users/users.module';
 import { FileUploadModule } from 'src/file-upload/file-upload.module';
+import { PatientProfileModule } from 'src/patient-profile/patient-profile.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([DoctorProfile,User]), UsersModule,FileUploadModule],
+  imports: [TypeOrmModule.forFeature([DoctorProfile, User]), UsersModule, FileUploadModule, PatientProfileModule],
   controllers: [DoctorProfileController],
   providers: [DoctorProfileService],
-  exports:[DoctorProfileService]
+  exports: [DoctorProfileService]
 })
-export class DoctorProfileModule {}
+export class DoctorProfileModule { }

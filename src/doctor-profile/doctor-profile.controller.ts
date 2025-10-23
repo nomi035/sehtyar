@@ -10,6 +10,7 @@ import {
   UseInterceptors,
   UploadedFile,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { DoctorProfileService } from './doctor-profile.service';
 import { CreateDoctorProfileDto } from './dto/create-doctor-profile.dto';
@@ -18,11 +19,15 @@ import { UsersService } from 'src/users/users.service';
 import { CreateUserDto } from 'src/users/dto/create-user.dto';
 import { CreateDoctorWithUserDto } from './dto/create-doctor-with-user.dto';
 import { FilterDoctorDto } from './dto/filter-doctor.dto';
-import { ApiBody } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody } from '@nestjs/swagger';
 import { DataSource } from 'typeorm';
 import { FileService } from 'src/file-upload/file-upload.service';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { UserRole } from 'src/users/enum/user.enum';
+import { get } from 'http';
+import { PatientProfileService } from 'src/patient-profile/patient-profile.service';
+import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
+import { currentUser } from 'src/decorators/currentUser';
 
 @Controller('doctor-profile')
 export class DoctorProfileController {
@@ -30,11 +35,12 @@ export class DoctorProfileController {
     private readonly userService: UsersService,
     private readonly doctorProfileService: DoctorProfileService,
     private readonly fileService: FileService,
-    private readonly dataSource: DataSource
-  ) {}
+    private readonly dataSource: DataSource,
+    private readonly patientService: PatientProfileService
+  ) { }
 
   @Post()
-  @UseInterceptors(FileInterceptor('file')) 
+  @UseInterceptors(FileInterceptor('file'))
   @ApiBody({ type: CreateDoctorWithUserDto })
   async create(
     @UploadedFile() file: Express.Multer.File,
@@ -50,7 +56,7 @@ export class DoctorProfileController {
         throw new NotFoundException('User already exists');
       }
 
-      const user = await this.userService.create({...createDoctorWithUserDto.user,role: UserRole.DOCTOR});
+      const user = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.DOCTOR });
 
       let profilePicUrl = '';
       if (file) {
@@ -78,10 +84,10 @@ export class DoctorProfileController {
   findAll() {
     return this.doctorProfileService.findAll();
   }
-@Get('specialization')
-async filterBySpecialization(@Query() filters:FilterDoctorDto){
-  return this.doctorProfileService.filterBySplecialization(filters);
-}
+  @Get('specialization')
+  async filterBySpecialization(@Query() filters: FilterDoctorDto) {
+    return this.doctorProfileService.filterBySplecialization(filters);
+  }
   @Get(':id')
   findOne(@Param('id') id: number) {
     return this.doctorProfileService.findOne(+id);
@@ -98,5 +104,12 @@ async filterBySpecialization(@Query() filters:FilterDoctorDto){
   @Delete(':id')
   remove(@Param('id') id: number) {
     return this.doctorProfileService.remove(+id);
+  }
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Get('patients/only')
+  async findDoctorPatients(@currentUser() user: any) {
+    const doctor = await this.doctorProfileService.findDoctorByUserId(user.userId)
+    return await this.userService.findPatientsByDoctorId(doctor.id)
   }
 }

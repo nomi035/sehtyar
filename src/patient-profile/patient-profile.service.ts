@@ -31,4 +31,5 @@ export class PatientProfileService {
   remove(id: number) {
     return this.patientProfileRepository.delete(id);
   }
+
 }

@@ -9,10 +9,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 export class UsersService {
   constructor(
     @InjectRepository(User) private readonly usersRepository: Repository<User>,
-  ){}
+  ) { }
   create(createUserDto: CreateUserDto) {
 
-  
+
     return this.usersRepository.save(createUserDto);
   }
 
@@ -23,36 +23,48 @@ export class UsersService {
   findOne(id: number) {
     return this.usersRepository.findOne({ where: { id } });
   }
- 
+
 
   update(id: number, updateUserDto: UpdateUserDto) {
     return this.usersRepository.update(id, updateUserDto);
   }
 
   async remove(id: number) {
-  const user = await this.usersRepository.findOne({ where: { id } });
+    const user = await this.usersRepository.findOne({ where: { id } });
 
-  if (!user) {
-    return { message: `User with ID ${id} not found.` };
-  }
-
-  try {
-    await this.usersRepository.delete(id);
-    return { message: `User with ID ${id} deleted successfully.` };
-  } catch (error) {
-    if (error.code === '23503') {
-      return {
-        message: `Cannot delete user with ID ${id} because it is linked to other records (e.g., appointments).`,
-      };
+    if (!user) {
+      return { message: `User with ID ${id} not found.` };
     }
 
-    return { message: 'Something went wrong while deleting the user.' };
+    try {
+      await this.usersRepository.delete(id);
+      return { message: `User with ID ${id} deleted successfully.` };
+    } catch (error) {
+      if (error.code === '23503') {
+        return {
+          message: `Cannot delete user with ID ${id} because it is linked to other records (e.g., appointments).`,
+        };
+      }
+
+      return { message: 'Something went wrong while deleting the user.' };
+    }
   }
-}
 
 
-  async findOneByEmail(email: string){
+  async findOneByEmail(email: string) {
     return this.usersRepository.findOne({ where: { email } });
+  }
+  async findPatientsByDoctorId(doctorId: number) {
+    return this.usersRepository.find({
+      where: {
+        appointments: {
+          doctorId: doctorId
+        }
+      },
+      relations:{
+        patientProfile:true
+      }
+    });
   }
 }
 
