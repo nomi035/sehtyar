@@ -14,9 +14,14 @@ export class AppointmentsService {
     return this.appointmentRepository.save(createAppointmentDto);
   }
 
+   findOneByUserId(userId: number) {
+    return this.appointmentRepository.find({ where: { userId } });
+  }
+
   findAll() {
     return this.appointmentRepository.find();
   }
+  
 
   findOne(id: number) {
     return this.appointmentRepository.findOne({ where: { id } });
