@@ -66,8 +66,8 @@ export class UsersService {
       where: [{
         appointments: {
           doctorId: doctorId
-        },
-        createdBy:{
+        }},
+        {createdBy:{
           id:userId
         }
       }
