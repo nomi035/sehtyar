@@ -52,6 +52,11 @@ return {token, appointment: appointments};
 
     }
   }
+  
+  @Get('patient/:userId')
+  findOneByUserId(@Param('userId') userId: string) {
+    return this.appointmentsService.findOneByUserId(+userId);
+  }
 
   @Get()
   findAll() {
