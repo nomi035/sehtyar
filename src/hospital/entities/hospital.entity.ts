@@ -1,25 +1,37 @@
 import { BaseEntity } from "base.entity";
-import { Column, Entity } from "typeorm";
+import { DoctorProfile } from "src/doctor-profile/entities/doctor-profile.entity";
+import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
 
 @Entity('Hospital')
-export class Hospital extends BaseEntity{
+export class Hospital extends BaseEntity {
     @Column({
-        nullable:true
+        nullable: true
     })
-    name:string;
+    name: string;
 
     @Column({
-        nullable:true   
+        nullable: true
     })
-    address:string;
+    address: string;
 
     @Column({
-        nullable:true
+        nullable: true
     })
-    phone:string;
+    phone: string;
 
     @Column({
-        default:false
+        default: false
     })
-    isClinic:boolean;
+    isClinic: boolean;
+
+
+    @ManyToOne(() => DoctorProfile, (doctor) => doctor.availabilities, { onDelete: 'CASCADE' })
+    @JoinColumn({ name: 'doctorId' })
+    doctor: DoctorProfile;
+
+    @Column({ nullable: true })
+    doctorId: number;
+
+
+
 }

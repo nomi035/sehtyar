@@ -16,6 +16,15 @@ export class HospitalService {
     return this.hospitalRepository.save(createHospitalDto);
   }
 
+  findByDoctor(id:number){
+    return this.hospitalRepository.find({
+      where:{
+        doctorId:id
+      }
+    })
+
+  }
+
   findAll() {
     return this.hospitalRepository.find();
   }

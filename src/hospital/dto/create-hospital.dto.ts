@@ -14,4 +14,9 @@ export class CreateHospitalDto {
         required: false
     })
     isClinic?: boolean;
+
+    @ApiProperty({
+
+    })
+    doctorId?: number;
 }
