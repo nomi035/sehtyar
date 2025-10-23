@@ -17,6 +17,11 @@ export class PrescriptionController {
     return this.prescriptionService.findAll();
   }
 
+  @Get('user/:userId')
+  findPrescriptionsByUserId(@Param('userId') userId: string) {
+    return this.prescriptionService.findPrescriptionsByUserId(+userId);
+  }
+
    @Get(':id')
   findOne(@Param('id') id: string) {
     return this.prescriptionService.findOne(+id);
