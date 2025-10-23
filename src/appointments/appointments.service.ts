@@ -17,6 +17,7 @@ export class AppointmentsService {
    findOneByUserId(userId: number) {
     return this.appointmentRepository.find({ where: { userId } });
   }
+  
 
   findAll() {
     return this.appointmentRepository.find();

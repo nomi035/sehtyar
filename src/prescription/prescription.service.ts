@@ -19,6 +19,10 @@ export class PrescriptionService {
     const prescription=this.prescriptionRepository.create({...data,user:{id:userId},appointment:{id:appointmentId}});
 return this.prescriptionRepository.save(prescription);  
   }
+  
+  findPrescriptionsByUserId(userId: number) {
+    return this.prescriptionRepository.find({where:{user:{id:userId}}});
+  }
 
   findAll() {
     return this.prescriptionRepository.find({relations:['user','appointment']});
