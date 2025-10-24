@@ -19,7 +19,7 @@ export class AppointmentsService {
         where:{
           userId
         },
-       relations:['doctor','doctor.user']
+       relations:['doctor','doctor.user','prescriptions']
 
    })
   
