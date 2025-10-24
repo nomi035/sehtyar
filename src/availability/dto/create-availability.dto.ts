@@ -21,4 +21,7 @@ export class CreateAvailabilityDto {
     isActive?: boolean;
     @ApiProperty()
     doctorId: number;
+
+    @ApiProperty({required:true})
+    hospitalId?: number;
 }
