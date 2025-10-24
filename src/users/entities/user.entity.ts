@@ -3,6 +3,7 @@ import { Appointment } from 'src/appointments/entities/appointment.entity';
 import { DoctorProfile } from 'src/doctor-profile/entities/doctor-profile.entity';
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
 import { ReceptionistProfile } from 'src/receptionist-profile/entities/receptionist-profile.entity';
+import { Prescription } from 'src/prescription/entities/prescription.entity';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from 'typeorm';
 import { UserRole } from '../enum/user.enum';
 
@@ -70,7 +71,8 @@ export class User extends BaseEntity {
    @JoinColumn()
    createdBy: User;
 
-    
+       @OneToMany(() => Prescription, (prescription) => prescription.user)
+  prescriptions: Prescription[];
   
 
 }
