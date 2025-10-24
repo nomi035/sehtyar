@@ -1,5 +1,6 @@
 import { BaseEntity } from 'base.entity';
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
+import { User } from 'src/users/entities/user.entity';
 import { Column, Entity, JoinColumn, OneToOne } from 'typeorm';
 
 @Entity('previous_medical_history')
@@ -13,9 +14,9 @@ export class PreviousMedicalHistory extends BaseEntity {
   @Column({ nullable: true })
   patientId: number;
 
-  @OneToOne(() => PatientProfile, (patient) => patient.previousHistories, {
+  @OneToOne(() => User, (user) => user.previousHistories, {
     onDelete: 'CASCADE',
   })
   @JoinColumn()
-  patient: PatientProfile;
+  user: User;
 }

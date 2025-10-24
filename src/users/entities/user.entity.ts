@@ -4,6 +4,7 @@ import { DoctorProfile } from 'src/doctor-profile/entities/doctor-profile.entity
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
 import { ReceptionistProfile } from 'src/receptionist-profile/entities/receptionist-profile.entity';
 import { Prescription } from 'src/prescription/entities/prescription.entity';
+import {PreviousMedicalHistory} from "src/previous-history/entities/previous-history.entity";
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from 'typeorm';
 import { UserRole } from '../enum/user.enum';
 
@@ -73,6 +74,8 @@ export class User extends BaseEntity {
 
        @OneToMany(() => Prescription, (prescription) => prescription.user)
   prescriptions: Prescription[];
+    @OneToOne(() => PreviousMedicalHistory, (medicalHistory) => medicalHistory.user)
+    previousHistories: [];
   
 
 }

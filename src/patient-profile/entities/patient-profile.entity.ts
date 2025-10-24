@@ -53,8 +53,7 @@ export class PatientProfile extends BaseEntity {
   @OneToMany(() => MedicalHistory, (medicalHistory) => medicalHistory.patient)
   medicalHistories: MedicalHistory[];
 
-  @OneToOne(() => MedicalHistory, (medicalHistory) => medicalHistory.patient)
-  previousHistories: MedicalHistory[];
+
 
    @OneToMany(() => Review, (review) => review.patient)
   reviews: Review[];
