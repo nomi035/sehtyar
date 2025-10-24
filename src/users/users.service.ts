@@ -25,6 +25,7 @@ export class UsersService {
   }
 
 
+
   update(id: number, updateUserDto: UpdateUserDto) {
     return this.usersRepository.update(id, updateUserDto);
   }
@@ -57,6 +58,17 @@ export class UsersService {
     },
   {
     phoneNumber:email
+  }]
+
+      });
+  }
+
+   async findOneByEmailOrNumber(email?: string,number?:string) {
+    return this.usersRepository.findOne({ where: [{
+      email
+    },
+  {
+    phoneNumber:number
   }]
 
       });

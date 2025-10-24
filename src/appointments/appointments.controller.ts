@@ -35,8 +35,8 @@ export class AppointmentsController {
     if (createAppointmentDto.userId) {
       return this.appointmentsService.create(createAppointmentDto);
     } else {
-      const userExsists = await this.usersService.findOneByEmail(
-        createAppointmentDto.email || '',
+      const userExsists = await this.usersService.findOneByEmailOrNumber(
+        createAppointmentDto.email,createAppointmentDto.phoneNumber
       );
       if (userExsists) {
         throw new HttpException('user already exsists', 400);
