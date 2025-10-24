@@ -9,5 +9,5 @@ export class CreatePreviousHistoryDto {
     surgeriesFiles?: string[];
 
     @ApiProperty()
-    patientId?: number;
+    userId?: number;
 }
