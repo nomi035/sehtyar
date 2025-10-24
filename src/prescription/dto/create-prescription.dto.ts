@@ -25,6 +25,22 @@ export class CreatePrescriptionDto {
     notes?: string;
   }[];
 
+    @ApiProperty({
+    required: false,
+    type: [String],
+    example: ['Blood Test', 'X-Ray', 'ECG'],
+  })
+  tests?: string[];
+
+    @ApiProperty({
+    required: false,
+    example: { high: 120, low: 80 },
+    description: 'Blood pressure values (default: 120/80)',
+  })
+  bloodPressure?: {
+    high: number;
+    low: number;
+  };
   @ApiProperty({ required: false })
   instructions?: string;
 

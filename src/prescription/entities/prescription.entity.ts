@@ -17,10 +17,20 @@ export class Prescription extends BaseEntity {
     duration: string;
     notes?: string;
   }[];
-
+ @Column({ type: 'text',array:true, nullable: true })
+  tests?: string[];
   @Column({ nullable: true })
   instructions: string;
 
+    @Column({
+    type: 'jsonb',
+    nullable: true,
+    default: () => `'{"systolic": 120, "diastolic": 80}'`,
+  })
+  bloodPressure: {
+    high: number;
+    low: number;
+  };
   @ManyToOne(() => User, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
   user: User;
