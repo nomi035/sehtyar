@@ -8,6 +8,8 @@ import {
   Delete,
   HttpException,
   UseGuards,
+  UseInterceptors,
+  UploadedFiles
 } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
@@ -20,6 +22,8 @@ import { currentUser } from 'src/decorators/currentUser';
 import { DoctorProfileService } from 'src/doctor-profile/doctor-profile.service';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
+import { FileService } from 'src/file-upload/file-upload.service';
 
 @Controller('appointments')
 export class AppointmentsController {
@@ -28,39 +32,62 @@ export class AppointmentsController {
     private readonly usersService: UsersService,
     private readonly authService: AuthService,
     private readonly doctorService: DoctorProfileService,
+    private readonly fileService: FileService,
   ) {}
+ @UseInterceptors(
+  FileFieldsInterceptor([{ name: 'medicalHistoryFiles', maxCount: 10 }]),
+)
+@Post()
+async create(
+  @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[] },
+  @Body() createAppointmentDto: CreateAppointmentDto,
+) {
+  const medicalFilesUrls = files.medicalHistoryFiles
+    ? await Promise.all(
+        files.medicalHistoryFiles.map((file) =>
+          this.fileService.upload(file.buffer, file.originalname),
+        ),
+      )
+    : [];
 
-  @Post()
-  async create(@Body() createAppointmentDto: CreateAppointmentDto) {
-    if (createAppointmentDto.userId) {
-      return this.appointmentsService.create(createAppointmentDto);
-    } else {
-      const userExsists = await this.usersService.findOneByEmailOrNumber(
-        createAppointmentDto.email,createAppointmentDto.phoneNumber
-      );
-      if (userExsists) {
-        throw new HttpException('user already exsists', 400);
-      }
+  const appointmentData = {
+    ...createAppointmentDto,
+    medicalHistoryFiles: medicalFilesUrls,
+  };
 
-      const newUser = await this.usersService.create({
-        email: createAppointmentDto.email,
-        password: '123456',
-        role: UserRole.PATIENT,
-        fullName: 'Patient User',
-        gender: Genders.MALE,
-        country: '',
-        city: '',
-        phoneNumber: createAppointmentDto.phoneNumber,
-      });
+  if (createAppointmentDto.userId) {
+    return this.appointmentsService.create(appointmentData);
+  } else {
+    const userExists = await this.usersService.findOneByEmailOrNumber(
+      createAppointmentDto.email,
+      createAppointmentDto.phoneNumber,
+    );
 
-      const token = await this.authService.assignToken(newUser);
-      const appointments = await this.appointmentsService.create({
-        ...createAppointmentDto,
-        userId: newUser.id,
-      });
-      return { token, appointment: appointments };
+    if (userExists) {
+      throw new HttpException('user already exists', 400);
     }
+
+    const newUser = await this.usersService.create({
+      email: createAppointmentDto.email,
+      password: '123456',
+      role: UserRole.PATIENT,
+      fullName: 'Patient User',
+      gender: Genders.MALE,
+      country: '',
+      city: '',
+      phoneNumber: createAppointmentDto.phoneNumber,
+    });
+
+    const token = await this.authService.assignToken(newUser);
+
+    const appointments = await this.appointmentsService.create({
+      ...appointmentData,
+      userId: newUser.id,
+    });
+
+    return { token, appointment: appointments };
   }
+}
 
   @Get('patient/:userId')
   findOneByUserId(@Param('userId') userId: string) {
@@ -77,12 +104,37 @@ export class AppointmentsController {
     return this.appointmentsService.findOne(+id);
   }
 
+   @UseInterceptors(
+    FileFieldsInterceptor([{ name: 'medicalHistoryFiles', maxCount: 10 }]),
+  )
   @Patch(':id')
-  update(
+  async update(
     @Param('id') id: string,
+    @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[] },
     @Body() updateAppointmentDto: UpdateAppointmentDto,
   ) {
-    return this.appointmentsService.update(+id, updateAppointmentDto);
+    const medicalFilesUrls = files.medicalHistoryFiles
+      ? await Promise.all(
+          files.medicalHistoryFiles.map((file) =>
+            this.fileService.upload(file.buffer, file.originalname),
+          ),
+        )
+      : [];
+   const existing = await this.appointmentsService.findOne(+id);
+
+if (!existing) {
+  throw new HttpException('Appointment not found', 404);
+}
+
+const updatedData = {
+  ...updateAppointmentDto,
+  medicalHistoryFiles: [
+    ...((existing.medicalHistoryFiles as string[]) || []),
+    ...medicalFilesUrls,
+  ],
+};
+
+    return this.appointmentsService.update(+id, updatedData);
   }
 
   @Delete(':id')

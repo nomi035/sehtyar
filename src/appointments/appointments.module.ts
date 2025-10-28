@@ -6,9 +6,10 @@ import { Appointment } from './entities/appointment.entity';
 import { UsersModule } from 'src/users/users.module';
 import { AuthModule } from 'src/auth/auth.module';
 import { DoctorProfileModule } from 'src/doctor-profile/doctor-profile.module';
+import { FileUploadModule } from 'src/file-upload/file-upload.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Appointment,]),UsersModule,AuthModule,DoctorProfileModule],
+  imports: [TypeOrmModule.forFeature([Appointment,]),UsersModule,AuthModule,DoctorProfileModule,FileUploadModule],
   controllers: [AppointmentsController],
   providers: [AppointmentsService],
 })
