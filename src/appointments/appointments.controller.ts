@@ -147,4 +147,12 @@ const updatedData = {
     const docter = await this.doctorService.findDoctorByUserId(user.userId);
     return this.appointmentsService.getDoctorAppointments(docter.id);
   }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+@Get('for/doctors')
+async getDoctorFutureAppointments(@currentUser() user: any) {
+  const doctor = await this.doctorService.findDoctorByUserId(user.userId);
+  return this.appointmentsService.getDoctorFutureAppointments(doctor.id);
+}
 }
