@@ -8,7 +8,7 @@ export class CreateUserDto {
   fullName: string;
 
   @ApiProperty({ enum: Genders })
-  gender: Genders;
+  gender?: Genders;
 
 
 

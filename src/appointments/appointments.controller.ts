@@ -42,17 +42,17 @@ async create(
   @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[] },
   @Body() createAppointmentDto: CreateAppointmentDto,
 ) {
-  const medicalFilesUrls = files.medicalHistoryFiles
-    ? await Promise.all(
-        files.medicalHistoryFiles.map((file) =>
-          this.fileService.upload(file.buffer, file.originalname),
-        ),
-      )
-    : [];
+  // const medicalFilesUrls = files.medicalHistoryFiles
+  //   ? await Promise.all(
+  //       files.medicalHistoryFiles.map((file) =>
+  //         this.fileService.upload(file.buffer, file.originalname),
+  //       ),
+  //     )
+  //   : [];
 
   const appointmentData = {
     ...createAppointmentDto,
-    medicalHistoryFiles: medicalFilesUrls,
+    
   };
 
   if (createAppointmentDto.userId) {
@@ -72,7 +72,6 @@ async create(
       password: '123456',
       role: UserRole.PATIENT,
       fullName: 'Patient User',
-      gender: Genders.MALE,
       country: '',
       city: '',
       phoneNumber: createAppointmentDto.phoneNumber,
