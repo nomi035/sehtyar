@@ -71,7 +71,7 @@ async create(
       email: createAppointmentDto.email,
       password: '123456',
       role: UserRole.PATIENT,
-      fullName: 'Patient User',
+      fullName: createAppointmentDto.patientName||'',
       country: '',
       city: '',
       phoneNumber: createAppointmentDto.phoneNumber,
