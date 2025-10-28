@@ -53,7 +53,7 @@ export class DoctorProfileService {
   }
   async filterBySplecialization({specialization,city}:FilterDoctorDto){
     const query=this.doctorProfileRepository.createQueryBuilder('doctor').leftJoinAndSelect('doctor.user','user') .leftJoinAndSelect('doctor.reviews', 'reviews')
-    .leftJoinAndSelect('reviews.patient', 'patient') .leftJoinAndSelect('doctor.hospitals', 'hospitals') ;
+    .leftJoinAndSelect('reviews.patient', 'patient') .leftJoinAndSelect('doctor.hospitals', 'hospitals') .leftJoinAndSelect('doctor.availabilities', 'availabilities') ;
     if(specialization){
    query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
     }
@@ -61,8 +61,11 @@ export class DoctorProfileService {
    query.andWhere('LOWER(user.city) = LOWER(:city)', { city });
 
   }
-
-    return query.getMany();
+const doctors = await query.getMany();
+  return doctors.map((doctor) => ({
+    ...doctor,
+    reviewCount: doctor.reviews ? doctor.reviews.length : 0,
+  }));
   } 
   update(id: number, updateDoctorProfileDto: UpdateDoctorProfileDto) {
     return this.doctorProfileRepository.update(id, updateDoctorProfileDto);
