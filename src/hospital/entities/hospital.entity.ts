@@ -25,7 +25,7 @@ export class Hospital extends BaseEntity {
     isClinic: boolean;
 
 
-    @ManyToOne(() => DoctorProfile, (doctor) => doctor.availabilities, { onDelete: 'CASCADE' })
+    @ManyToOne(() => DoctorProfile, (doctor) => doctor.hospitals, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'doctorId' })
     doctor: DoctorProfile;
 

@@ -3,7 +3,7 @@ import { on } from "events";
 import { DoctorProfile } from "src/doctor-profile/entities/doctor-profile.entity";
 import { Hospital } from "src/hospital/entities/hospital.entity";
 import { Column, Entity, ManyToOne, JoinColumn } from "typeorm";
-import { AvailabilityType, SlotType } from "../availability.enum";
+import { AvailabilityType } from "../availability.enum";
 
 @Entity('availabilities')
 export class Availability extends BaseEntity {
@@ -24,12 +24,6 @@ export class Availability extends BaseEntity {
   })
   availabilityType: AvailabilityType;
 
-  @Column({
-    type: 'enum',
-    enum: SlotType,
-    default: SlotType.MORNING,
-  })
-  slotType: SlotType;
 
 
 
