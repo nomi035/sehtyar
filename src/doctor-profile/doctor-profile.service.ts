@@ -19,7 +19,7 @@ export class DoctorProfileService {
 
  async findAll() {
   const doctors = await this.doctorProfileRepository.find({
-    relations: ['user', 'reviews', 'reviews.patient'],
+    relations: ['user', 'reviews', 'reviews.patient',  'hospitals',],
   });
   return doctors.map((doctor) => ({
     ...doctor,
@@ -30,7 +30,7 @@ export class DoctorProfileService {
  async findOne(id: number) {
   const doctor = await this.doctorProfileRepository.findOne({
     where: { id },
-    relations: ['user', 'reviews', 'reviews.patient'],
+    relations: ['user', 'reviews', 'reviews.patient',  'hospitals',],
   });
 
   if (!doctor) return null;
@@ -53,7 +53,7 @@ export class DoctorProfileService {
   }
   async filterBySplecialization({specialization,city}:FilterDoctorDto){
     const query=this.doctorProfileRepository.createQueryBuilder('doctor').leftJoinAndSelect('doctor.user','user') .leftJoinAndSelect('doctor.reviews', 'reviews')
-    .leftJoinAndSelect('reviews.patient', 'patient');
+    .leftJoinAndSelect('reviews.patient', 'patient') .leftJoinAndSelect('doctor.hospitals', 'hospitals') ;
     if(specialization){
    query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
     }

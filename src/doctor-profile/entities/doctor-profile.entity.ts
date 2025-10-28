@@ -3,7 +3,7 @@ import { BaseEntity } from "base.entity";
 import { Appointment } from "src/appointments/entities/appointment.entity";
 import { Availability } from "src/availability/entities/availability.entity";
 import { User } from "src/users/entities/user.entity";
-
+import { Hospital } from "src/hospital/entities/hospital.entity";
 import { Review } from "src/reviews/entities/review.entity";
 import { Column, Entity, JoinColumn, OneToMany, OneToOne } from "typeorm";
 
@@ -81,5 +81,7 @@ export class DoctorProfile extends BaseEntity {
       @OneToMany(() => Review, (review) => review.doctor)
   reviews: Review[];
 
+@OneToMany(() => Hospital, (hospital) => hospital.doctor)
+hospitals: Hospital[];
 }
 
