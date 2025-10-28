@@ -51,22 +51,32 @@ export class DoctorProfileService {
         return doctor!
     
   }
-  async filterBySplecialization({specialization,city}:FilterDoctorDto){
-    const query=this.doctorProfileRepository.createQueryBuilder('doctor').leftJoinAndSelect('doctor.user','user') .leftJoinAndSelect('doctor.reviews', 'reviews')
-    .leftJoinAndSelect('reviews.patient', 'patient') .leftJoinAndSelect('doctor.hospitals', 'hospitals') .leftJoinAndSelect('doctor.availabilities', 'availabilities') ;
-    if(specialization){
-   query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
-    }
-     if (city) {
-   query.andWhere('LOWER(user.city) = LOWER(:city)', { city });
+ async filterBySplecialization({ specialization, city }: FilterDoctorDto) {
+  const query = this.doctorProfileRepository
+    .createQueryBuilder('doctor')
+    .leftJoinAndSelect('doctor.user', 'user')
+    .leftJoinAndSelect('doctor.reviews', 'reviews')
+    .leftJoinAndSelect('reviews.patient', 'patient')
+    .leftJoinAndSelect('doctor.availabilities', 'availabilities')
+    .leftJoinAndSelect('availabilities.hospital', 'hospital');
 
+  if (specialization) {
+    query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
   }
-const doctors = await query.getMany();
+
+  if (city) {
+    query.andWhere('LOWER(user.city) = LOWER(:city)', { city });
+  }
+
+  const doctors = await query.getMany();
+
   return doctors.map((doctor) => ({
     ...doctor,
+    // remove the top-level hospitals array
+    hospitals: undefined,
     reviewCount: doctor.reviews ? doctor.reviews.length : 0,
   }));
-  } 
+}
   update(id: number, updateDoctorProfileDto: UpdateDoctorProfileDto) {
     return this.doctorProfileRepository.update(id, updateDoctorProfileDto);
   }
