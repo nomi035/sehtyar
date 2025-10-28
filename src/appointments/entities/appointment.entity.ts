@@ -64,6 +64,9 @@ export class Appointment extends BaseEntity {
 
   @Column({ nullable: true })
   doctorId: number;
+  
+  @Column('simple-array', { nullable: true })
+  medicalHistoryFiles: string[];
 
   @ManyToOne(() => DoctorProfile, (doctor) => doctor.appointments, {
     nullable: true,
