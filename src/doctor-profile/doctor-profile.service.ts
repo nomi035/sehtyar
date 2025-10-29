@@ -7,6 +7,7 @@ import { DoctorProfile } from './entities/doctor-profile.entity';
 
 import { Repository } from 'typeorm';
 import { User } from 'src/users/entities/user.entity';
+import { hostname } from 'os';
 
 @Injectable()
 export class DoctorProfileService {
@@ -30,13 +31,14 @@ export class DoctorProfileService {
  async findOne(id: number) {
   const doctor = await this.doctorProfileRepository.findOne({
     where: { id },
-    relations: ['user', 'reviews', 'reviews.patient',  'hospitals',],
+    relations: ['user', 'reviews', 'reviews.patient',  'hospitals','availabilities','availabilities.hospital'],
   });
 
   if (!doctor) return null;
 
   return {
     ...doctor,
+    hospitals:undefined,
     reviewCount: doctor.reviews ? doctor.reviews.length : 0,
   };
 }
