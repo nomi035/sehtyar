@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreatePrescriptionDto } from './dto/create-prescription.dto';
 import { UpdatePrescriptionDto } from './dto/update-prescription.dto';
-  import { Appointment } from 'src/appointments/entities/appointment.entity';
+  import { Appointment,AppointmentStatus } from 'src/appointments/entities/appointment.entity';
   import { User } from 'src/users/entities/user.entity';
   import { Prescription } from './entities/prescription.entity';
 
@@ -14,10 +14,12 @@ export class PrescriptionService {
     private readonly prescriptionRepository: Repository<Prescription>,
    
   ) {}
-  create(createPrescriptionDto: CreatePrescriptionDto) {
+async  create(createPrescriptionDto: CreatePrescriptionDto) {
     const {userId, appointmentId, ...data} = createPrescriptionDto;
     const prescription=this.prescriptionRepository.create({...data,user:{id:userId},appointment:{id:appointmentId}});
-return this.prescriptionRepository.save(prescription);  
+    const savedPrescription=await this.prescriptionRepository.save(prescription);
+await this.prescriptionRepository.manager.getRepository(Appointment).update(appointmentId, { status: AppointmentStatus.COMPLETED },);
+    return savedPrescription; 
   }
   
   findPrescriptionsByUserId(userId: number) {
