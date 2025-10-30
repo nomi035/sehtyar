@@ -24,15 +24,20 @@ async findAll(availabilityType?: AvailabilityType,doctorId?:string) {
 if(doctorId){
   where.doctorId=doctorId;
 }
-  return this.availabilityRepository.find({ where ,relations: ['hospital'],
-    order: { dayOfWeek: 'ASC' },});
+  return this.availabilityRepository.find({
+    where,
+    relations: [
+      'hospital',
+      'doctor.reviews', 
+    ],
+    order: { dayOfWeek: 'ASC' },
+  });
 }
-
 
 async findOne(id: number) {
   return this.availabilityRepository.findOne({
     where: { id },
-    relations: ['hospital'], 
+    relations: ['hospital','doctor.reviews'], 
   });
 }
 
