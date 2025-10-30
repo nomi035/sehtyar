@@ -152,7 +152,6 @@ const updatedData = {
 
     @Get('for/doctors')
   async getDoctorFutureAppointments(@Query('doctorId') doctorId: string) {
-    // convert string doctorId to number if needed
     return this.appointmentsService.getDoctorFutureAppointments(Number(doctorId));
   }
 }
