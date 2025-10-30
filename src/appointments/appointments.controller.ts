@@ -114,13 +114,13 @@ async create(
     @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[] },
     @Body() updateAppointmentDto: UpdateAppointmentDto,
   ) {
-    const medicalFilesUrls = files.medicalHistoryFiles
-      ? await Promise.all(
-          files.medicalHistoryFiles.map((file) =>
-            this.fileService.upload(file.buffer, file.originalname),
-          ),
-        )
-      : [];
+  const medicalFilesUrls = files?.medicalHistoryFiles
+  ? await Promise.all(
+      files.medicalHistoryFiles.map((file) =>
+        this.fileService.upload(file.buffer, file.originalname),
+      ),
+    )
+  : [];
    const existing = await this.appointmentsService.findOne(+id);
 
 if (!existing) {
