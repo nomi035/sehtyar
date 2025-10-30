@@ -9,7 +9,8 @@ import {
   HttpException,
   UseGuards,
   UseInterceptors,
-  UploadedFiles
+  UploadedFiles,
+  Query
 } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
@@ -24,6 +25,7 @@ import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { FileService } from 'src/file-upload/file-upload.service';
+import { ApiQuery, ApiTags } from '@nestjs/swagger';
 
 @Controller('appointments')
 export class AppointmentsController {
@@ -148,11 +150,9 @@ const updatedData = {
     return this.appointmentsService.getDoctorAppointments(docter.id);
   }
 
-  @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
-@Get('for/doctors')
-async getDoctorFutureAppointments(@currentUser() user: any) {
-  const doctor = await this.doctorService.findDoctorByUserId(user.userId);
-  return this.appointmentsService.getDoctorFutureAppointments(doctor.id);
-}
+    @Get('for/doctors')
+  async getDoctorFutureAppointments(@Query('doctorId') doctorId: string) {
+    // convert string doctorId to number if needed
+    return this.appointmentsService.getDoctorFutureAppointments(Number(doctorId));
+  }
 }
