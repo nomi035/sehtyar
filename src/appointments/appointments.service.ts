@@ -48,19 +48,19 @@ export class AppointmentsService {
     }})
   }
 
-  async getDoctorFutureAppointments(id: number) {
-    const currentDate = new Date();
-    currentDate.setHours(0, 0, 0, 0);
+async getDoctorFutureAppointments(id: number) {
+  const currentDate = new Date();
+  currentDate.setHours(0, 0, 0, 0);
 
   return await this.appointmentRepository
-  .createQueryBuilder('appointment')
-  .leftJoinAndSelect('appointment.doctor', 'doctor')
-  .where('appointment.doctorId = :doctorId', { doctorId: id })
-  .andWhere('appointment.appointmentDate >= :currentDate', {
-    currentDate: currentDate.toISOString().split('T')[0],
-  })
-  .orderBy('appointment.appointmentDate', 'ASC')
-  .getMany();
-  }
+    .createQueryBuilder('appointment')
+    .leftJoinAndSelect('appointment.doctor', 'doctor')
+    .where('appointment.doctorId = :doctorId', { doctorId: id })
+    .andWhere('appointment.appointmentDate >= :currentDate', {
+      currentDate: currentDate.toISOString().split('T')[0],
+    })
+    .orderBy('appointment.appointmentDate', 'ASC')
+    .getMany();
+}
 }
 
