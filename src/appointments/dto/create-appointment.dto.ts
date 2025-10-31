@@ -26,7 +26,7 @@ export class CreateAppointmentDto {
   notes?: string;
 
   @ApiProperty()
-  appointmentDate?: string;
+  appointmentDate?: Date;
 
   @ApiProperty()
   appointmentTime?: string;

@@ -152,7 +152,7 @@ const updatedData = {
 
     @Get('for/doctors')
   async getDoctorFutureAppointments(@Query('doctorId') doctorId: string) {
-    return this.appointmentsService.getDoctorFutureAppointments(Number(doctorId));
+    return this.appointmentsService.getDoctorFutureAppointments(+doctorId);
   }
 
   @ApiBearerAuth()

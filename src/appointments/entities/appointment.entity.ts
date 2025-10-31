@@ -50,7 +50,7 @@ export class Appointment extends BaseEntity {
   notes: string;
 
   @Column({ nullable: true })
-  appointmentDate: string;
+  appointmentDate: Date
 
   @Column({ nullable: true })
   appointmentTime: string;

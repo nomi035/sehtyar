@@ -3,7 +3,7 @@ import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Appointment, AppointmentStatus } from './entities/appointment.entity';
-import { Repository } from 'typeorm';
+import { Between, Repository } from 'typeorm';
 
 @Injectable()
 export class AppointmentsService {
@@ -51,16 +51,20 @@ export class AppointmentsService {
 async getDoctorFutureAppointments(id: number) {
   const currentDate = new Date();
   currentDate.setHours(0, 0, 0, 0);
+  const dayEnd=new Date()
+  dayEnd.setHours(23, 59, 59, 999)
 
-  return await this.appointmentRepository
-    .createQueryBuilder('appointment')
-    .leftJoinAndSelect('appointment.doctor', 'doctor')
-    .where('appointment.doctorId = :doctorId', { doctorId: id })
-    .andWhere('appointment.appointmentDate >= :currentDate', {
-      currentDate: currentDate.toISOString().split('T')[0],
-    })
-    .orderBy('appointment.appointmentDate', 'ASC')
-    .getMany();
+  return await this.appointmentRepository.find({
+    where:{
+      doctorId:id,
+      appointmentDate:Between(currentDate,dayEnd),
+      status:AppointmentStatus.PENDING
+    },
+    order:{
+      appointmentDate:'ASC'
+    }
+  })
+    
 }
 async getPatientCompletedAppointments(id:number){
   return await this.appointmentRepository.find({
@@ -71,7 +75,7 @@ async getPatientCompletedAppointments(id:number){
     order:{
       createdAt:'DESC'
     },
-    relations:['doctor',]
+    relations:['doctor','doctor.user']
 
   })
 }
