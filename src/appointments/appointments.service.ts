@@ -46,6 +46,7 @@ export class AppointmentsService {
     return await this.appointmentRepository.find({where:{doctorId:id},order:{
       createdAt:'DESC'
     }})
+
   }
 
 async getDoctorFutureAppointments(id: number) {
@@ -54,7 +55,7 @@ async getDoctorFutureAppointments(id: number) {
   const dayEnd=new Date()
   dayEnd.setHours(23, 59, 59, 999)
 
-  return await this.appointmentRepository.find({
+  const upcomingAppointments=await this.appointmentRepository.find({
     where:{
       doctorId:id,
       appointmentDate:Between(currentDate,dayEnd),
@@ -64,6 +65,18 @@ async getDoctorFutureAppointments(id: number) {
       appointmentDate:'ASC'
     }
   })
+  const result = await this.appointmentRepository
+  .createQueryBuilder("appointment")
+  .select("appointment.status", "status")
+  .addSelect("COUNT(*)", "count")
+  .where("appointment.appointmentDate BETWEEN :start AND :end", { start: currentDate, end: dayEnd })
+  .groupBy("appointment.status")
+  .getRawMany();
+
+  return{
+    upcomingAppointments,
+    result
+  }
     
 }
 async getPatientCompletedAppointments(id:number){

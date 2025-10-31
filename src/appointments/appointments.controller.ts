@@ -18,7 +18,6 @@ import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 import { UsersService } from 'src/users/users.service';
 import { AuthService } from 'src/auth/auth.service';
 import { UserRole } from 'src/users/enum/user.enum';
-import { Genders } from 'src/users/entities/user.entity';
 import { currentUser } from 'src/decorators/currentUser';
 import { DoctorProfileService } from 'src/doctor-profile/doctor-profile.service';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
