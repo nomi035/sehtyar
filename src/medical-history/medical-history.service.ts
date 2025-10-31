@@ -4,7 +4,7 @@ import { UpdateMedicalHistoryDto } from './dto/update-medical-history.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MedicalHistory } from './entities/medical-history.entity';
 import { Repository } from 'typeorm';
-import { relative } from 'path';
+
 
 @Injectable()
 export class MedicalHistoryService {

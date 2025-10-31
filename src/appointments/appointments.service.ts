@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Appointment } from './entities/appointment.entity';
+import { Appointment, AppointmentStatus } from './entities/appointment.entity';
 import { Repository } from 'typeorm';
 
 @Injectable()
@@ -61,6 +61,17 @@ async getDoctorFutureAppointments(id: number) {
     })
     .orderBy('appointment.appointmentDate', 'ASC')
     .getMany();
+}
+async getPatientCompletedAppointments(id:number){
+  return await this.appointmentRepository.find({
+    where:{
+      status:AppointmentStatus.COMPLETED,
+      userId:id
+    },
+    order:{
+      createdAt:'DESC'
+    }
+  })
 }
 }
 

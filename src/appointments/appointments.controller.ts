@@ -154,4 +154,9 @@ const updatedData = {
   async getDoctorFutureAppointments(@Query('doctorId') doctorId: string) {
     return this.appointmentsService.getDoctorFutureAppointments(Number(doctorId));
   }
+
+  @Get('/patient/completed')
+  async getPatientCompletedAppointments(@currentUser() user: any) {
+    return this.appointmentsService.getPatientCompletedAppointments(user.userId);
+  }
 }
