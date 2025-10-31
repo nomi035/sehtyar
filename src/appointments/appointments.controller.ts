@@ -156,6 +156,7 @@ const updatedData = {
   }
 
   @Get('/patient/completed')
+  @UseGuards(JwtAuthGuard)
   async getPatientCompletedAppointments(@currentUser() user: any) {
     return this.appointmentsService.getPatientCompletedAppointments(user.userId);
   }
