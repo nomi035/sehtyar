@@ -156,7 +156,7 @@ const updatedData = {
   }
 
   @ApiBearerAuth()
-  @Get('/patient/completed')
+  @Get('/patient/completed/status')
   @UseGuards(JwtAuthGuard)
   async getPatientCompletedAppointments(@currentUser() user: any) {
     return this.appointmentsService.getPatientCompletedAppointments(user.userId);
