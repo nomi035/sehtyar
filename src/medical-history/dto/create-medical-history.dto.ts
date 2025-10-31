@@ -33,8 +33,8 @@ export class CreateMedicalHistoryDto {
   @ApiProperty({ example: 1, description: 'Appointment ID', required: false })
   appointmentId?: number;
 
-  @ApiProperty({ example: 1, description: 'Patient Profile ID' })
-  patientId?: number;
+  @ApiProperty({ example: 1, description: 'user id of the patient' })
+  userId?: number;
 }
 
 

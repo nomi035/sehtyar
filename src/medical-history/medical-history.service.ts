@@ -32,7 +32,7 @@ export class MedicalHistoryService {
 
   getMedicalHistoriesByPatientId(patientId: number) {
     return this.medicalHistoryRepository.find({
-      where: { patientId },
+      where: { userId:patientId },
       relations: ['appointment'],
     });
   }
