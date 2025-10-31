@@ -73,5 +73,19 @@ async getPatientCompletedAppointments(id:number){
     }
   })
 }
+async getDoctorRecentAppointments(id:number){
+  return await this.appointmentRepository.find({
+    where:{
+      doctorId:id,
+      status:AppointmentStatus.COMPLETED
+    }
+    ,order:{
+      createdAt:'DESC'
+    },
+    take:3
+    
+
+  })
+}
 }
 

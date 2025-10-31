@@ -155,9 +155,18 @@ const updatedData = {
     return this.appointmentsService.getDoctorFutureAppointments(Number(doctorId));
   }
 
+  @ApiBearerAuth()
   @Get('/patient/completed')
   @UseGuards(JwtAuthGuard)
   async getPatientCompletedAppointments(@currentUser() user: any) {
     return this.appointmentsService.getPatientCompletedAppointments(user.userId);
+  }
+  @ApiBearerAuth()
+  @Get('/doctor/recent')
+   @UseGuards(JwtAuthGuard)
+  async getDoctorRecentAppointments(@currentUser()user:any) 
+  {
+    const doctor=await this.doctorService.findDoctorByUserId(user.userId)
+    return await this.appointmentsService.getDoctorRecentAppointments(doctor.id);
   }
 }
