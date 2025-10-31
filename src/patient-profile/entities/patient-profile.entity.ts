@@ -1,10 +1,8 @@
 import { BaseEntity } from 'base.entity';
-import { Appointment } from 'src/appointments/entities/appointment.entity';
-import { MedicalHistory } from 'src/medical-history/entities/medical-history.entity';
 import { User } from 'src/users/entities/user.entity';
-import {Review} from "src/reviews/entities/review.entity";
+import { Review } from "src/reviews/entities/review.entity";
 import { Column, Entity, JoinColumn, OneToMany, OneToOne } from 'typeorm';
-import { Prescription } from 'src/prescription/entities/prescription.entity';
+
 
 // export enum BloodGroups {
 //   A_POSITIVE = 'A+',
@@ -50,13 +48,9 @@ export class PatientProfile extends BaseEntity {
   @JoinColumn({ name: 'userId' })
   user: User;
 
-
-
-
-
-   @OneToMany(() => Review, (review) => review.patient)
+  @OneToMany(() => Review, (review) => review.patient)
   reviews: Review[];
 
- 
+
 }
 
