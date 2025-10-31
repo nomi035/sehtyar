@@ -70,7 +70,9 @@ async getPatientCompletedAppointments(id:number){
     },
     order:{
       createdAt:'DESC'
-    }
+    },
+    relations:['doctor',]
+
   })
 }
 async getDoctorRecentAppointments(id:number){
