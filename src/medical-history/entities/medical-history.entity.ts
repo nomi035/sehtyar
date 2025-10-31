@@ -1,6 +1,7 @@
 import { BaseEntity } from 'base.entity';
 import { Appointment } from 'src/appointments/entities/appointment.entity';
 import { PatientProfile } from 'src/patient-profile/entities/patient-profile.entity';
+import { User } from 'src/users/entities/user.entity';
 import { Column, Entity, ManyToOne, JoinColumn } from 'typeorm';
 
 @Entity('medical_histories')
@@ -37,7 +38,7 @@ export class MedicalHistory extends BaseEntity {
   appointmentId: number;
 
   @Column({ nullable: true })
-  patientId: number;
+  userId: number;
 
   @ManyToOne(() => Appointment, (appointment) => appointment.medicalHistories, {
     onDelete: 'CASCADE',
@@ -45,9 +46,9 @@ export class MedicalHistory extends BaseEntity {
   @JoinColumn()
   appointment: Appointment;
 
-  @ManyToOne(() => PatientProfile, (patient) => patient.medicalHistories, {
+  @ManyToOne(() => User, {
     onDelete: 'CASCADE',
   })
-  @JoinColumn()
-  patient: PatientProfile;
+  @JoinColumn({name:"userId"})
+  user: User;
 }
