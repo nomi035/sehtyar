@@ -88,7 +88,7 @@ export class UsersController {
     return this.usersService.remove(+id);
   }
 
-   @Delete(':id')
+   @Delete('/soft/Delete/:id')
   softlyRemove(@Param('id') id: string) {
     return this.usersService.softDelete(+id);
   }
