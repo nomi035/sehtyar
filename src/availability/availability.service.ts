@@ -16,13 +16,13 @@ export class AvailabilityService {
   }
 
 async findAll(availabilityType?: AvailabilityType,doctorId?:number) {
-  // return await this.availabilityRepository.find({
-  //   where:{
-  //     // availabilityType: availabilityType,
-  //     // doctorId: doctorId
-  //   }
-  // })
-  return await this.availabilityRepository.find()
+  return await this.availabilityRepository.find({
+    where:{
+      availabilityType: availabilityType,
+      doctorId: doctorId
+    }
+  })
+
     
 }
 
