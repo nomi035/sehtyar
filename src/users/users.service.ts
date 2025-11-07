@@ -50,7 +50,13 @@ export class UsersService {
       return { message: 'Something went wrong while deleting the user.' };
     }
   }
+async softDelete(id: number) {
+const user = await this.usersRepository.findOne({ where: { id } });
 
+    user!.isDeleted = true;
+    
+    return this.usersRepository.save(user!);
+}
 
   async findOneByEmail(email?: string,number?:string) {
     return this.usersRepository.findOne({ where: [{
@@ -76,10 +82,13 @@ export class UsersService {
   async findPatientsByDoctorId(doctorId: number,userId:number) {
     return this.usersRepository.find({
       where: [{
+        isDeleted:false,
         appointments: {
           doctorId: doctorId
         }},
-        {createdBy:{
+        {
+          isDeleted:false,
+          createdBy:{
           id:userId
         }
       }

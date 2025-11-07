@@ -87,4 +87,9 @@ export class UsersController {
   remove(@Param('id') id: string) {
     return this.usersService.remove(+id);
   }
+
+   @Delete(':id')
+  softlyRemove(@Param('id') id: string) {
+    return this.usersService.softDelete(+id);
+  }
 }

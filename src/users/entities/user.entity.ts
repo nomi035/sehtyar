@@ -74,7 +74,8 @@ export class User extends BaseEntity {
   @OneToMany(() => Prescription, (prescription) => prescription.user)
   prescriptions: Prescription[];
 
-
+  @Column({ default: false })
+  isDeleted: boolean;
 
 }
 

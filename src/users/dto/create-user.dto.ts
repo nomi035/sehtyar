@@ -31,6 +31,8 @@ export class CreateUserDto {
   role: UserRole
 
   createdBy?:User
+
+  isDeleted?: boolean;
   
 
 }
