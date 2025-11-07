@@ -29,8 +29,9 @@ export class AvailabilityController {
   }
 
   @Get()
-  findAll(@Query('availabilityType') availabilityType?: string,@Query('doctorId') doctorId?:string) {
+  findAll(@Query('availabilityType') availabilityType?: string,@Query('doctorId') doctorId?:number) {
     const type = availabilityType as AvailabilityType | undefined;
+    
     return this.availabilityService.findAll(type,doctorId);
   }
 

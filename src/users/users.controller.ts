@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, UseGuards, UseInterceptors, UploadedFiles } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -7,10 +7,18 @@ import { UserRole } from './enum/user.enum';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { currentUser } from 'src/decorators/currentUser';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
+import { FileService } from 'src/file-upload/file-upload.service';
+import { PatientProfileService } from 'src/patient-profile/patient-profile.service';
+
 
 @Controller('users')
 export class UsersController {
-  constructor(private readonly usersService: UsersService) { }
+  constructor(private readonly usersService: UsersService,
+      private readonly fileService: FileService,
+      private readonly patientProfileService:PatientProfileService
+
+  ) { }
 
   @Post()
   async create(@Body() createUserDto: CreateUserDto) {
@@ -24,14 +32,40 @@ export class UsersController {
 
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
+   @UseInterceptors(
+      FileFieldsInterceptor([
+        { name: 'previousReportsFiles', maxCount: 10 },
+      ]),
+    )
   @Post('/created/By')
-  async createdByDoctor(@Body() createUserDto: CreateUserDto,@currentUser() user:any) {
+  async createdByDoctor(@Body() createUserDto: CreateUserDto,@currentUser() user:any,
+@UploadedFiles()
+    files: {
+      
+      previousReportsFiles?: Express.Multer.File[];
+    },) {
     const userExist = await this.usersService.findOneByEmail(createUserDto.email);
     console.log("i am user", userExist)
     if (userExist) {
       throw new HttpException('User already exists', 400);
     }
-    return this.usersService.create({ ...createUserDto, role: UserRole.PATIENT,createdBy:user.userId });
+    const userCreated=await this.usersService.create({ ...createUserDto, role: UserRole.PATIENT,createdBy:user.userId });
+    if(files.previousReportsFiles!==undefined){
+      console.log("previous files",files.previousReportsFiles)
+        const reportsUrls = files.previousReportsFiles
+      ? await Promise.all(
+          files.previousReportsFiles.map((file) =>
+            this.fileService.upload(file.buffer, file.originalname),
+          ),
+        )
+      : [];
+      const patientProfile=await this.patientProfileService.create({
+        userId:userCreated.id,
+        previousReportsFiles:reportsUrls
+      })
+
+    }
+    return userCreated;
   }
 
   @Get()

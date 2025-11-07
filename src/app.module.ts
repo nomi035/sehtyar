@@ -10,7 +10,6 @@ import { ReceptionistProfileModule } from './receptionist-profile/receptionist-p
 import { PatientProfileModule } from './patient-profile/patient-profile.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { AvailabilityModule } from './availability/availability.module';
-import { PreviousHistoryModule } from './previous-history/previous-history.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { HospitalModule } from './hospital/hospital.module';
 import { PrescriptionModule } from './prescription/prescription.module';
@@ -41,7 +40,6 @@ import { PrescriptionModule } from './prescription/prescription.module';
      AppointmentsModule,
      AvailabilityModule,
      AuthModule,
-     PreviousHistoryModule,
      ReviewsModule,
      HospitalModule,
      PrescriptionModule,

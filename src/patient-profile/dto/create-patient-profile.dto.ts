@@ -27,4 +27,9 @@ export class CreatePatientProfileDto {
 
   @ApiProperty({ required: false })
   emergencyContact?: string;
+
+  @ApiProperty({ required: false })
+  previousReportsFiles?: string[];
+
+  
 }

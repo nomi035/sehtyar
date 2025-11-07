@@ -51,6 +51,9 @@ export class PatientProfile extends BaseEntity {
   @OneToMany(() => Review, (review) => review.patient)
   reviews: Review[];
 
+  @Column('simple-array',{nullable: true })
+  previousReportsFiles: string[];
+
 
 }
 

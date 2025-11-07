@@ -15,23 +15,15 @@ export class AvailabilityService {
     return this.availabilityRepository.save(createAvailabilityDto);
   }
 
-async findAll(availabilityType?: AvailabilityType,doctorId?:string) {
-  const where: any = { }; 
-
-  if (availabilityType) {
-    where.availabilityType = availabilityType;
-  }
-if(doctorId){
-  where.doctorId=doctorId;
-}
-  return this.availabilityRepository.find({
-    where,
-    relations: [
-      'hospital',
-      'doctor.reviews', 
-    ],
-    order: { dayOfWeek: 'ASC' },
-  });
+async findAll(availabilityType?: AvailabilityType,doctorId?:number) {
+  // return await this.availabilityRepository.find({
+  //   where:{
+  //     // availabilityType: availabilityType,
+  //     // doctorId: doctorId
+  //   }
+  // })
+  return await this.availabilityRepository.find()
+    
 }
 
 async findOne(id: number) {

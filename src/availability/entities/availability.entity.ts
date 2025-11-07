@@ -34,7 +34,7 @@ export class Availability extends BaseEntity {
   @Column({ nullable: true })
   doctorId: number;
 
-  @ManyToOne(() => Hospital, { onDelete: 'SET NULL', nullable: true })
+  @ManyToOne(() => Hospital, { onDelete: 'CASCADE', nullable: true })
   @JoinColumn({ name: 'hospitalId' })
   hospital: Hospital;
 
