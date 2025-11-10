@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, UseGuards, UseInterceptors, UploadedFiles } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, UseGuards, UseInterceptors, UploadedFiles ,Query} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -10,6 +10,7 @@ import { currentUser } from 'src/decorators/currentUser';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { FileService } from 'src/file-upload/file-upload.service';
 import { PatientProfileService } from 'src/patient-profile/patient-profile.service';
+
 
 
 @Controller('users')
@@ -69,8 +70,8 @@ export class UsersController {
   }
 
   @Get()
-  findAll() {
-    return this.usersService.findAll();
+  findAll(@Query('role')role:UserRole) {
+    return this.usersService.findAll(role);
   }
 
   @Get(':id')

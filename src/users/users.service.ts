@@ -4,6 +4,8 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
+import { UserRole } from './enum/user.enum';
+
 
 @Injectable()
 export class UsersService {
@@ -16,8 +18,12 @@ export class UsersService {
     return this.usersRepository.save(createUserDto);
   }
 
-  findAll() {
-    return this.usersRepository.find();
+  findAll(role?:UserRole) {
+    return this.usersRepository.find({
+      where:{
+        role:role
+      }
+    });
   }
 
   findOne(id: number) {
