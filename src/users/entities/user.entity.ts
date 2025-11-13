@@ -89,7 +89,7 @@ export class User extends BaseEntity {
   @Column({ nullable: true })
   clinicId: number;
 
-  @ManyToOne(() => User, {
+  @ManyToOne(() => Clinic, {
     nullable: true, onDelete: 'CASCADE',
   })
   @JoinColumn({name:'clinicId'})

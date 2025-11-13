@@ -74,6 +74,15 @@ export class UsersController {
     return this.usersService.findAll(role);
   }
 
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Get('/by/clinic')
+  async findAllByClinic(@Query('role')role:UserRole,@currentUser() user:any) {
+    const activeUser=await this.usersService.findOne(user.userId);
+    if(activeUser)
+    return this.usersService.findByClinic(role,activeUser.clinicId);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.usersService.findOne(+id);

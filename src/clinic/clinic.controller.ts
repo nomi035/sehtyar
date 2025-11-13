@@ -17,7 +17,7 @@ export class ClinicController {
     let createUserDto:CreateUserDto={
       email:createClinicDto.email,
       password:createClinicDto.password,
-      role:UserRole.ADMIN,
+      role:UserRole.CLINIC,
       
     }
     const clinic =await this.clinicService.create(createClinicDto);

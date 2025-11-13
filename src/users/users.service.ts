@@ -25,6 +25,14 @@ export class UsersService {
       }
     });
   }
+   findByClinic(role?: UserRole, clinicId?: number) {
+    return this.usersRepository.find({
+      where: {
+        role: role,
+        clinicId
+      }
+    });
+  }
 
   async findOne(id: number) {
     return await this.usersRepository.findOne({ where: { id }, relations: ['patientProfile'] });
