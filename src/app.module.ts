@@ -12,7 +12,7 @@ import { AppointmentsModule } from './appointments/appointments.module';
 import { AvailabilityModule } from './availability/availability.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { HospitalModule } from './hospital/hospital.module';
-import { PrescriptionModule } from './prescription/prescription.module';
+import { MessagesModule } from './messages/messages.module';
 
 
 @Module({
@@ -42,7 +42,7 @@ import { PrescriptionModule } from './prescription/prescription.module';
      AuthModule,
      ReviewsModule,
      HospitalModule,
-     PrescriptionModule,
+     MessagesModule,
     
   ],
   controllers: [AppController],

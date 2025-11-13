@@ -30,6 +30,8 @@ export class CreateUserDto {
   @ApiProperty()
   role: UserRole
 
+   socketId?: string;
+
   createdBy?:User
 
   isDeleted?: boolean;

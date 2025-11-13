@@ -18,16 +18,16 @@ export class UsersService {
     return this.usersRepository.save(createUserDto);
   }
 
-  findAll(role?:UserRole) {
+  findAll(role?: UserRole) {
     return this.usersRepository.find({
-      where:{
-        role:role
+      where: {
+        role: role
       }
     });
   }
 
-  findOne(id: number) {
-    return this.usersRepository.findOne({ where: { id },relations:['patientProfile'] });
+  async findOne(id: number) {
+    return await this.usersRepository.findOne({ where: { id }, relations: ['patientProfile'] });
   }
 
 
@@ -56,55 +56,75 @@ export class UsersService {
       return { message: 'Something went wrong while deleting the user.' };
     }
   }
-async softDelete(id: number) {
-const user = await this.usersRepository.findOne({ where: { id } });
+  async softDelete(id: number) {
+    const user = await this.usersRepository.findOne({ where: { id } });
 
     user!.isDeleted = true;
-    
+
     return this.usersRepository.save(user!);
-}
-
-  async findOneByEmail(email?: string,number?:string) {
-    return this.usersRepository.findOne({ where: [{
-      email
-    },
-  {
-    phoneNumber:email
-  }]
-
-      });
   }
 
-   async findOneByEmailOrNumber(email?: string,number?:string) {
-    return this.usersRepository.findOne({ where: [{
-      email
-    },
-  {
-    phoneNumber:number
-  }]
+  async findOneByEmail(email?: string, number?: string) {
+    return this.usersRepository.findOne({
+      where: [{
+        email
+      },
+      {
+        phoneNumber: email
+      }]
 
-      });
+    });
   }
-  async findPatientsByDoctorId(doctorId: number,userId:number) {
+
+  async findOneByEmailOrNumber(email?: string, number?: string) {
+    return this.usersRepository.findOne({
+      where: [{
+        email
+      },
+      {
+        phoneNumber: number
+      }]
+
+    });
+  }
+
+  async updateSocketId(socketId: string, userId: number) {
+    const user = await this.usersRepository.findOne({ where: { id: userId } });
+    if (!user) throw new Error(`User ${userId} not found`);
+    user.socketId = socketId;
+    user.isOnline = true;
+    await this.usersRepository.save(user);
+
+  }
+
+  async userDisconnect(id: string) {
+    const user = await this.usersRepository.findOne({ where: { socketId: id } });
+    if (user) {
+      user.isOnline = false
+      return await this.usersRepository.save(user)
+    }
+  }
+  async findPatientsByDoctorId(doctorId: number, userId: number) {
     return this.usersRepository.find({
       where: [{
-        isDeleted:false,
+        isDeleted: false,
         appointments: {
           doctorId: doctorId
-        }},
-        {
-          isDeleted:false,
-          createdBy:{
-          id:userId
+        }
+      },
+      {
+        isDeleted: false,
+        createdBy: {
+          id: userId
         }
       }
-      
-    ],
-      relations:{
-        patientProfile:true
+
+      ],
+      relations: {
+        patientProfile: true
       },
-      order:{
-        createdAt:'DESC'
+      order: {
+        createdAt: 'DESC'
       }
     });
   }

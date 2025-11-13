@@ -7,9 +7,9 @@ import { Hospital } from "src/hospital/entities/hospital.entity";
 import { Review } from "src/reviews/entities/review.entity";
 import { Column, Entity, JoinColumn, OneToMany, OneToOne } from "typeorm";
 
-export enum Gender{
-    MALE = 'male',
-    FEMALE = 'female',
+export enum Gender {
+  MALE = 'male',
+  FEMALE = 'female',
 }
 
 class DoctorEducation {
@@ -40,48 +40,53 @@ class DoctorEducation {
 @Entity('DoctorProfile')
 export class DoctorProfile extends BaseEntity {
 
-    @Column({nullable:true})
-    profilePic: string;
+  @Column({ nullable: true })
+  profilePic: string;
 
-    @Column({nullable:true})
-    yearsOfExperience : string;
+  @Column({ nullable: true })
+  yearsOfExperience: string;
 
-    @Column({nullable:true})
-    FeesPerConsultation : string;
+  @Column({ nullable: true })
+  FeesPerConsultation: string;
 
-    @Column({nullable:true})
-    Description : string;
+  @Column({ nullable: true })
+  Description: string;
 
-    @Column('text', { array: true ,nullable:true})
-    primarySpecialization: string[]
-    
+  @Column('text', { array: true, nullable: true })
+  primarySpecialization: string[]
 
-    @Column('text', { array: true ,nullable:true})
-    servicesTreatementOffered: string[]
 
-    @Column('text', { array: true ,nullable:true})
-    conditionTreatments: string[];
-     
-    @Column({ type: 'jsonb', nullable: true })
-    education: DoctorEducation[];
+  @Column('text', { array: true, nullable: true })
+  servicesTreatementOffered: string[]
 
-     @Column({ nullable: false })
-     userId: number;
+  @Column('text', { array: true, nullable: true })
+  conditionTreatments: string[];
 
-    @OneToOne(() => User, user => user.doctorProfile)
-    @JoinColumn({name: 'userId'}) 
-    user: User;
+  @Column({ type: 'jsonb', nullable: true })
+  education: DoctorEducation[];
 
-    @OneToMany(() => Appointment, (appointment) => appointment.doctor)
-    appointments: Appointment[];
+  @Column({ nullable: false })
+  userId: number;
 
-    @OneToMany(() => Availability, (availability) => availability.doctor)
-    availabilities: Availability[];
+  @OneToOne(() => User, user => user.doctorProfile)
+  @JoinColumn({ name: 'userId' })
+  user: User;
 
-      @OneToMany(() => Review, (review) => review.doctor)
+  @OneToMany(() => Appointment, (appointment) => appointment.doctor)
+  appointments: Appointment[];
+
+  @OneToMany(() => Availability, (availability) => availability.doctor)
+  availabilities: Availability[];
+
+  @OneToMany(() => Review, (review) => review.doctor)
   reviews: Review[];
 
-@OneToMany(() => Hospital, (hospital) => hospital.doctor)
-hospitals: Hospital[];
+  @OneToMany(() => Hospital, (hospital) => hospital.doctor)
+  hospitals: Hospital[];
+
+  @OneToOne(() => User, { onDelete: 'CASCADE' })
+  receptionist: User;
+
+
 }
 

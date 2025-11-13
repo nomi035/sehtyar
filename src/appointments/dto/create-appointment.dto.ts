@@ -40,6 +40,9 @@ export class CreateAppointmentDto {
   @ApiProperty()
   userId: number;
 
+  @ApiProperty()
+  prescriptionFile?: string;
+
   // @ApiProperty()
   // bookedById: number;
 }
