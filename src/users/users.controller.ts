@@ -74,6 +74,21 @@ export class UsersController {
     return this.usersService.findAll(role);
   }
 
+ @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post('/by/clinic')
+  async createByClinic(@Body() createUserDto: CreateUserDto,@currentUser() user:any) {
+    const userExist = await this.usersService.findOneByEmail(createUserDto.email);
+    console.log("i am user", userExist)
+    if (userExist) {
+      throw new HttpException('User already exists', 400);
+    }
+    const activeUser=await this.usersService.findOne(user.userId);
+    if(activeUser){
+     createUserDto.clinicId=activeUser.clinicId; 
+    return this.usersService.create(createUserDto);
+    }
+  }
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
   @Get('/by/clinic')
