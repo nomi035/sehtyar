@@ -22,12 +22,7 @@ export class Clinic extends BaseEntity{
         default: false
     })
     isDoctorClinic: boolean;
+    
 
-    @Column({
-
-    })
-    email: string;
-
-    @Column()
-    password: string;
+   
 }

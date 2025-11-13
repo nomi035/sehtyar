@@ -5,6 +5,7 @@ import { PatientProfile } from 'src/patient-profile/entities/patient-profile.ent
 import { ReceptionistProfile } from 'src/receptionist-profile/entities/receptionist-profile.entity';
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from 'typeorm';
 import { UserRole } from '../enum/user.enum';
+import { Clinic } from 'src/clinic/entities/clinic.entity';
 
 
 export enum Genders {
@@ -84,6 +85,15 @@ export class User extends BaseEntity {
     
   })
   isOnline:boolean
+
+  @Column({ nullable: true })
+  clinicId: number;
+
+  @ManyToOne(() => User, {
+    nullable: true, onDelete: 'CASCADE',
+  })
+  @JoinColumn({name:'clinicId'})
+  clinic: Clinic;
 
 }
 

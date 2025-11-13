@@ -5,7 +5,7 @@ import { UserRole } from '../enum/user.enum';
 export class CreateUserDto {
 
   @ApiProperty()
-  fullName: string;
+  fullName?: string;
 
   @ApiProperty({ enum: Genders })
   gender?: Genders;
@@ -13,16 +13,16 @@ export class CreateUserDto {
 
 
   @ApiProperty()
-  country: string;
+  country?: string;
 
   @ApiProperty()
-  city: string;
+  city?: string;
 
   @ApiProperty()
   email: string;
 
   @ApiProperty()
-  phoneNumber: string;
+  phoneNumber?: string;
 
   @ApiProperty()
   password: string;
@@ -35,6 +35,8 @@ export class CreateUserDto {
   createdBy?:User
 
   isDeleted?: boolean;
+
+  clinicId?:number;
   
 
 }
