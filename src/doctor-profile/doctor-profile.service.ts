@@ -31,7 +31,7 @@ export class DoctorProfileService {
  async findOne(id: number) {
   const doctor = await this.doctorProfileRepository.findOne({
     where: { id },
-    relations: ['user', 'reviews', 'reviews.patient',  'hospitals','availabilities','availabilities.hospital'],
+    relations: ['user', 'reviews', 'reviews.patient','availabilities'],
   });
 
   if (!doctor) return null;

@@ -33,6 +33,6 @@ export class Availability extends BaseEntity {
   @Column({ nullable: true })
   doctorId: number;
 
-  @Column({ nullable: true })
-  hospitalId: number;
+  @Column({nullable:true})
+  address: string
 }
