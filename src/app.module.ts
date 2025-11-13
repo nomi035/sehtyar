@@ -11,8 +11,8 @@ import { PatientProfileModule } from './patient-profile/patient-profile.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { AvailabilityModule } from './availability/availability.module';
 import { ReviewsModule } from './reviews/reviews.module';
-import { HospitalModule } from './hospital/hospital.module';
 import { MessagesModule } from './messages/messages.module';
+import { ClinicModule } from './clinic/clinic.module';
 
 
 @Module({
@@ -41,8 +41,8 @@ import { MessagesModule } from './messages/messages.module';
      AvailabilityModule,
      AuthModule,
      ReviewsModule,
-     HospitalModule,
      MessagesModule,
+     ClinicModule,
     
   ],
   controllers: [AppController],

@@ -1,7 +1,6 @@
 import { BaseEntity } from "base.entity";
 import { on } from "events";
 import { DoctorProfile } from "src/doctor-profile/entities/doctor-profile.entity";
-import { Hospital } from "src/hospital/entities/hospital.entity";
 import { Column, Entity, ManyToOne, JoinColumn } from "typeorm";
 import { AvailabilityType } from "../availability.enum";
 
@@ -33,10 +32,6 @@ export class Availability extends BaseEntity {
 
   @Column({ nullable: true })
   doctorId: number;
-
-  @ManyToOne(() => Hospital, { onDelete: 'CASCADE', nullable: true })
-  @JoinColumn({ name: 'hospitalId' })
-  hospital: Hospital;
 
   @Column({ nullable: true })
   hospitalId: number;
