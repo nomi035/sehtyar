@@ -20,7 +20,7 @@ export class DoctorProfileService {
 
  async findAll() {
   const doctors = await this.doctorProfileRepository.find({
-    relations: ['user', 'reviews', 'reviews.patient',  'hospitals',],
+    relations: ['user', 'reviews', 'reviews.patient',],
   });
   return doctors.map((doctor) => ({
     ...doctor,
@@ -60,7 +60,7 @@ export class DoctorProfileService {
     .leftJoinAndSelect('doctor.reviews', 'reviews')
     .leftJoinAndSelect('reviews.patient', 'patient')
     .leftJoinAndSelect('doctor.availabilities', 'availabilities')
-    .leftJoinAndSelect('availabilities.hospital', 'hospital');
+   
 
   if (specialization) {
     query.andWhere(`:specialization ILIKE ANY(doctor.primarySpecialization)`, { specialization });
@@ -75,7 +75,7 @@ export class DoctorProfileService {
   return doctors.map((doctor) => ({
     ...doctor,
     // remove the top-level hospitals array
-    hospitals: undefined,
+
     reviewCount: doctor.reviews ? doctor.reviews.length : 0,
   }));
 }
