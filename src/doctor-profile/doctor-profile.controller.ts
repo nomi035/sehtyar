@@ -100,8 +100,7 @@ export class DoctorProfileController {
       }
 
       if(activeUser){
-      const user = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.DOCTOR ,clinicId: activeUser.clinicId});
-    }
+      const newUser = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.CLINICDOCTOR ,clinicId: activeUser.clinicId});
 
       let profilePicUrl = '';
       if (file) {
@@ -111,12 +110,17 @@ export class DoctorProfileController {
 
       const doctorProfile = await this.doctorProfileService.create({
         ...createDoctorWithUserDto.doctorProfile,
-        userId: user.id,
+        userId: newUser.id,
         profilePic: profilePicUrl,
+
+     
       });
+    
+    
 
       await queryRunner.commitTransaction();
       return doctorProfile;
+    }
     } catch (error) {
       await queryRunner.rollbackTransaction();
       throw error;

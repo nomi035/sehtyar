@@ -46,7 +46,7 @@ export class DoctorProfile extends BaseEntity {
   yearsOfExperience: string;
 
   @Column({ nullable: true })
-  FeesPerConsultation: string;
+  FeesPerConsultation: number;
 
   @Column({ nullable: true })
   Description: string;

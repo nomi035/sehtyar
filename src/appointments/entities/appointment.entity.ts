@@ -37,7 +37,7 @@ export class Appointment extends BaseEntity {
   paymentMethod: PaymentMethod;
 
   @Column({ nullable: true })
-  amount: string;
+  amount: number;
 
   @Column({
     type: 'enum',
@@ -89,5 +89,11 @@ export class Appointment extends BaseEntity {
 
  @Column({ nullable: true })
   prescriptionFile: string
+
+  @Column({nullable:true})
+  clinicId: number;
+
+  @Column({ default: false })
+  isClinicAppointment:boolean
 
 }

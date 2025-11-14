@@ -89,6 +89,58 @@ async create(
   }
 }
 
+@UseGuards(JwtAuthGuard)
+@Post('/by/clinic')
+async createForClinic(
+  @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[] },
+  @Body() createAppointmentDto: CreateAppointmentDto,
+  @currentUser() user: any,
+) {
+  // const medicalFilesUrls = files.medicalHistoryFiles
+  //   ? await Promise.all(
+  //       files.medicalHistoryFiles.map((file) =>
+  //         this.fileService.upload(file.buffer, file.originalname),
+  //       ),
+  //     )
+  //   : [];
+
+  const appointmentData = {
+    ...createAppointmentDto,
+    
+  };
+
+  if (createAppointmentDto.userId) {
+    return this.appointmentsService.create(appointmentData);
+  } else {
+    const userExists = await this.usersService.findOneByEmailOrNumber(
+      createAppointmentDto.email,
+      createAppointmentDto.phoneNumber,
+    );
+
+    if (userExists) {
+      throw new HttpException('user already exists', 400);
+    }
+
+    const newUser = await this.usersService.create({
+      email: createAppointmentDto.email,
+      password: '123456',
+      role: UserRole.PATIENT,
+      fullName: createAppointmentDto.patientName||'',
+      country: '',
+      city: '',
+      phoneNumber: createAppointmentDto.phoneNumber,
+    });
+
+    const token = await this.authService.assignToken(newUser);
+
+    const appointments = await this.appointmentsService.create({
+      ...appointmentData,
+      userId: newUser.id,
+    });
+
+    return { token, appointment: appointments };
+  }
+}
   @Get('patient/:userId')
   findOneByUserId(@Param('userId') userId: string) {
     return this.appointmentsService.findOneByUserId(+userId);

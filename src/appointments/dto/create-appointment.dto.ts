@@ -20,7 +20,7 @@ export class CreateAppointmentDto {
   paymentMethod: PaymentMethod;
 
   @ApiProperty()
-  amount: string;
+  amount: number;
 
   @ApiProperty()
   notes?: string;
