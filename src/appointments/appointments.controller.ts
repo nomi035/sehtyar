@@ -25,6 +25,7 @@ import { ApiBearerAuth } from '@nestjs/swagger';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { FileService } from 'src/file-upload/file-upload.service';
 import { ApiQuery, ApiTags } from '@nestjs/swagger';
+import { use } from 'passport';
 
 @Controller('appointments')
 export class AppointmentsController {
@@ -150,9 +151,12 @@ async createForClinic(
     return this.appointmentsService.findAll();
   }
 
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
    @Get('/by/clinic')
-  findAllByClinic(@currentUser() user: any) {
-    return this.appointmentsService.findAll();
+ async findAllByClinic(@currentUser() user: any) {
+     const activeUser=await this.usersService.findOne(user.userId)
+    return this.appointmentsService.findAllByClinic(activeUser!.clinicId);
   }
 
   @Get(':id')
