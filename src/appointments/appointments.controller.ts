@@ -181,15 +181,16 @@ async update(
   const medicalFilesUrls = files?.medicalHistoryFiles
     ? await Promise.all(
         files.medicalHistoryFiles.map((file) =>
-          this.fileService.upload(file.buffer, file.originalname),
+          
+          (this.fileService.uploadToS3(file.buffer, file.originalname)).then(url => url.Location),
         ),
       )
     : [];
 
   if (files?.prescriptionFile && files.prescriptionFile[0]) {
     const file = files.prescriptionFile[0];
-    const url = await this.fileService.upload(file.buffer, file.originalname);
-    updateAppointmentDto.prescriptionFile = url;
+    const url = await this.fileService.uploadToS3(file.buffer, file.originalname);
+    updateAppointmentDto.prescriptionFile = url.Location;
   }
 
   const existing = await this.appointmentsService.findOne(+id);
