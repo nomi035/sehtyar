@@ -43,6 +43,12 @@ export class CreateAppointmentDto {
   @ApiProperty()
   prescriptionFile?: string;
 
+  
+  clinicId?: number;
+  
+   
+  isClinicAppointment?:boolean
+
   // @ApiProperty()
   // bookedById: number;
 }

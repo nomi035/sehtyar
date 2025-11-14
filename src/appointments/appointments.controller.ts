@@ -54,6 +54,8 @@ async create(
   const appointmentData = {
     ...createAppointmentDto,
     
+
+    
   };
 
   if (createAppointmentDto.userId) {
@@ -96,10 +98,13 @@ async createForClinic(
   @Body() createAppointmentDto: CreateAppointmentDto,
   @currentUser() user: any,
 ) {
+    const activeUser=await this.usersService.findOne(user.userId)
   
 
   const appointmentData = {
     ...createAppointmentDto,
+    clinicId: activeUser!.clinicId,
+    isClinicAppointment:true
     
   };
 
@@ -110,7 +115,7 @@ async createForClinic(
       createAppointmentDto.email,
       createAppointmentDto.phoneNumber,
     );
-    const activeUser=await this.usersService.findOne(user.userId)
+  
     if (userExists) {
       throw new HttpException('user already exists', 400);
     }
@@ -142,6 +147,11 @@ async createForClinic(
 
   @Get()
   findAll() {
+    return this.appointmentsService.findAll();
+  }
+
+   @Get('/by/clinic')
+  findAllByClinic(@currentUser() user: any) {
     return this.appointmentsService.findAll();
   }
 

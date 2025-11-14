@@ -28,6 +28,14 @@ export class AppointmentsService {
   findAll() {
     return this.appointmentRepository.find();
   }
+   findAllByClinic(id:number) {
+    return this.appointmentRepository.find({
+      where:{
+        clinicId:id,
+        isClinicAppointment:true
+      }
+    });
+  }
 
 
   findOne(id: number) {
