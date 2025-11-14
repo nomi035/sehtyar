@@ -96,4 +96,8 @@ export class Appointment extends BaseEntity {
   @Column({ default: false })
   isClinicAppointment:boolean
 
+  @Column({nullable:true,default:"inclinic"})
+  appointmentType:string
+
+
 }

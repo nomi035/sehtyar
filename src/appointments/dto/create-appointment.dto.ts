@@ -48,6 +48,9 @@ export class CreateAppointmentDto {
   
    
   isClinicAppointment?:boolean
+  
+  @ApiProperty()
+  appointmentType:string
 
   // @ApiProperty()
   // bookedById: number;
