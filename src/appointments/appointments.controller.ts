@@ -96,13 +96,7 @@ async createForClinic(
   @Body() createAppointmentDto: CreateAppointmentDto,
   @currentUser() user: any,
 ) {
-  // const medicalFilesUrls = files.medicalHistoryFiles
-  //   ? await Promise.all(
-  //       files.medicalHistoryFiles.map((file) =>
-  //         this.fileService.upload(file.buffer, file.originalname),
-  //       ),
-  //     )
-  //   : [];
+  
 
   const appointmentData = {
     ...createAppointmentDto,
@@ -116,7 +110,7 @@ async createForClinic(
       createAppointmentDto.email,
       createAppointmentDto.phoneNumber,
     );
-
+    const activeUser=await this.usersService.findOne(user.userId)
     if (userExists) {
       throw new HttpException('user already exists', 400);
     }

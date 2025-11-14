@@ -39,7 +39,7 @@ export class DoctorProfileController {
   ) { }
 
   @Post()
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FileInterceptor('profilePic'))
   @ApiBody({ type: CreateDoctorWithUserDto })
   async create(
     @UploadedFile() file: Express.Multer.File,
@@ -81,7 +81,7 @@ export class DoctorProfileController {
 
   @UseGuards(JwtAuthGuard)
   @Post('/by/clinic')
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FileInterceptor('profilePic'))
   @ApiBody({ type: CreateDoctorWithUserDto })
   async createByClinic(
     @UploadedFile() file: Express.Multer.File,
