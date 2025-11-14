@@ -29,7 +29,7 @@ async findAll(availabilityType?: AvailabilityType,doctorId?:number) {
 async findOne(id: number) {
   return this.availabilityRepository.findOne({
     where: { id },
-    relations: ['hospital','doctor.reviews'], 
+    relations: ['doctor.reviews'], 
   });
 }
 

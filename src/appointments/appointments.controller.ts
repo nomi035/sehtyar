@@ -109,39 +109,52 @@ async create(
       { name: 'prescriptionFile', maxCount: 1 }
     ]),
   )
-  @Patch(':id')
-  async update(
-    @Param('id') id: string,
-    @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[],prescriptionFile?: Express.Multer.File },
-    @Body() updateAppointmentDto: UpdateAppointmentDto,
-  ) {
+ @Patch(':id')
+@UseInterceptors(
+  FileFieldsInterceptor([
+    { name: 'medicalHistoryFiles', maxCount: 10 },
+    { name: 'prescriptionFile', maxCount: 1 },
+  ])
+)
+async update(
+  @Param('id') id: string,
+  @UploadedFiles()
+  files: {
+    medicalHistoryFiles?: Express.Multer.File[],
+    prescriptionFile?: Express.Multer.File[],
+  },
+  @Body() updateAppointmentDto: UpdateAppointmentDto,
+) {
+
   const medicalFilesUrls = files?.medicalHistoryFiles
-  ? await Promise.all(
-      files.medicalHistoryFiles.map((file) =>
-        this.fileService.upload(file.buffer, file.originalname),
-      ),
-    )
-  : [];
-  if(files?.prescriptionFile){
-  const prescriptionFileUrl = await this.fileService.upload(files.prescriptionFile?.buffer, files.prescriptionFile?.originalname);
-  updateAppointmentDto.prescriptionFile = prescriptionFileUrl;
-  }
-   const existing = await this.appointmentsService.findOne(+id);
+    ? await Promise.all(
+        files.medicalHistoryFiles.map((file) =>
+          this.fileService.upload(file.buffer, file.originalname),
+        ),
+      )
+    : [];
 
-if (!existing) {
-  throw new HttpException('Appointment not found', 404);
+  if (files?.prescriptionFile && files.prescriptionFile[0]) {
+    const file = files.prescriptionFile[0];
+    const url = await this.fileService.upload(file.buffer, file.originalname);
+    updateAppointmentDto.prescriptionFile = url;
+  }
+
+  const existing = await this.appointmentsService.findOne(+id);
+  if (!existing) {
+    throw new HttpException('Appointment not found', 404);
+  }
+
+  const updatedData = {
+    ...updateAppointmentDto,
+    medicalHistoryFiles: [
+      ...((existing.medicalHistoryFiles as string[]) || []),
+      ...medicalFilesUrls,
+    ],
+  };
+
+  return this.appointmentsService.update(+id, updatedData);
 }
-
-const updatedData = {
-  ...updateAppointmentDto,
-  medicalHistoryFiles: [
-    ...((existing.medicalHistoryFiles as string[]) || []),
-    ...medicalFilesUrls,
-  ],
-};
-
-    return this.appointmentsService.update(+id, updatedData);
-  }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
