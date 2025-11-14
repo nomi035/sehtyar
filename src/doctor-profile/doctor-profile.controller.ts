@@ -59,8 +59,8 @@ export class DoctorProfileController {
 
       let profilePicUrl = '';
       if (file) {
-        const uploadResult = await this.fileService.upload(file.buffer, file.originalname);
-        profilePicUrl = uploadResult;
+        const uploadResult = await this.fileService.uploadToS3(file.buffer, file.originalname);
+        profilePicUrl = uploadResult.Location;
       }
 
       const doctorProfile = await this.doctorProfileService.create({
