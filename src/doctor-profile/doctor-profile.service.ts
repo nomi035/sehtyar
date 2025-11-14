@@ -27,6 +27,17 @@ export class DoctorProfileService {
     reviewCount: doctor.reviews ? doctor.reviews.length : 0,
   }));
 }
+async findAllByClinic(id:number) {
+  const doctors = await this.doctorProfileRepository.find({
+    where:{user:{
+      clinicId:id}},
+    relations: ['user', 'reviews', 'reviews.patient',],
+  });
+  return doctors.map((doctor) => ({
+    ...doctor,
+    reviewCount: doctor.reviews ? doctor.reviews.length : 0,
+  }));
+}
 
  async findOne(id: number) {
   const doctor = await this.doctorProfileRepository.findOne({

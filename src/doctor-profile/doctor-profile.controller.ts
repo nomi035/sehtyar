@@ -79,9 +79,63 @@ export class DoctorProfileController {
     }
   }
 
+  @UseGuards(JwtAuthGuard)
+  @Post('/by/clinic')
+  @UseInterceptors(FileInterceptor('file'))
+  @ApiBody({ type: CreateDoctorWithUserDto })
+  async createByClinic(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() createDoctorWithUserDto: CreateDoctorWithUserDto,
+    @currentUser() user: any,
+  ) {
+    const activeUser = await this.userService.findOne(user.userId);
+    const queryRunner = this.dataSource.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+
+    try {
+      const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
+      if (userExist) {
+        throw new NotFoundException('User already exists');
+      }
+
+      if(activeUser){
+      const user = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.DOCTOR ,clinicId: activeUser.clinicId});
+    }
+
+      let profilePicUrl = '';
+      if (file) {
+        const uploadResult = await this.fileService.upload(file.buffer, file.originalname);
+        profilePicUrl = uploadResult;
+      }
+
+      const doctorProfile = await this.doctorProfileService.create({
+        ...createDoctorWithUserDto.doctorProfile,
+        userId: user.id,
+        profilePic: profilePicUrl,
+      });
+
+      await queryRunner.commitTransaction();
+      return doctorProfile;
+    } catch (error) {
+      await queryRunner.rollbackTransaction();
+      throw error;
+    } finally {
+      await queryRunner.release();
+    }
+  }
+
   @Get()
   findAll() {
     return this.doctorProfileService.findAll();
+  }
+
+@UseGuards(JwtAuthGuard)
+@ApiBearerAuth()
+  @Get('/by/clinic')
+  async findByClinic(@currentUser() user: any) {
+    const activeUser = await this.userService.findOne(user.userId);
+    return this.doctorProfileService.findAllByClinic(activeUser!.clinicId);
   }
   @Get('specialization')
   async filterBySpecialization(@Query() filters: FilterDoctorDto) {
