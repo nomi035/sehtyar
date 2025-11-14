@@ -105,12 +105,14 @@ async create(
   }
 
    @UseInterceptors(
-    FileFieldsInterceptor([{ name: 'medicalHistoryFiles', maxCount: 10 }]),
+    FileFieldsInterceptor([{ name: 'medicalHistoryFiles', maxCount: 10 },
+      { name: 'prescriptionFile', maxCount: 1 }
+    ]),
   )
   @Patch(':id')
   async update(
     @Param('id') id: string,
-    @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[] },
+    @UploadedFiles() files: { medicalHistoryFiles?: Express.Multer.File[],prescriptionFile?: Express.Multer.File },
     @Body() updateAppointmentDto: UpdateAppointmentDto,
   ) {
   const medicalFilesUrls = files?.medicalHistoryFiles
@@ -120,6 +122,10 @@ async create(
       ),
     )
   : [];
+  if(files?.prescriptionFile){
+  const prescriptionFileUrl = await this.fileService.upload(files.prescriptionFile?.buffer, files.prescriptionFile?.originalname);
+  updateAppointmentDto.prescriptionFile = prescriptionFileUrl;
+  }
    const existing = await this.appointmentsService.findOne(+id);
 
 if (!existing) {
