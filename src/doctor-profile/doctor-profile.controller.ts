@@ -139,6 +139,9 @@ export class DoctorProfileController {
   @Get('/by/clinic')
   async findByClinic(@currentUser() user: any) {
     const activeUser = await this.userService.findOne(user.userId);
+    if(activeUser!.clinicId==null){
+      throw new NotFoundException('User is not associated with any clinic')
+    }
     return this.doctorProfileService.findAllByClinic(activeUser!.clinicId);
   }
   @Get('specialization')
