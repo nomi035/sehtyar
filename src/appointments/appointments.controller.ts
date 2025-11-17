@@ -156,6 +156,9 @@ async createForClinic(
    @Get('/by/clinic')
  async findAllByClinic(@currentUser() user: any) {
      const activeUser=await this.usersService.findOne(user.userId)
+     if(activeUser!.clinicId==null){
+       throw new HttpException('User is not associated with any clinic',400)
+     }
     return this.appointmentsService.findAllByClinic(activeUser!.clinicId);
   }
 
