@@ -7,6 +7,13 @@ export class CreateReviewDto {
   @ApiProperty()
   content: string;
 
+
+  @ApiProperty()
+  patientId: number;
+  
   @ApiProperty()
   doctorId: number;
+
+  @ApiProperty()
+  ratings: number;
 }

@@ -57,4 +57,10 @@ export class ReviewsService {
   remove(id: number) {
     return this.reviewRepository.delete(id);
   }
+  findByDoctor(doctorId: number) {
+    return this.reviewRepository.find({
+      where: { doctorId },
+      relations: ['patient', 'doctor'],
+    });
+  } 
 }

@@ -11,15 +11,24 @@ title: string;
 @Column({nullable:true})
 content: string;
 
-  @ManyToOne(() => PatientProfile, (patient) => patient.reviews, {
+@Column({ nullable: true })
+patientId: number;
+
+@Column({ nullable: true })
+doctorId: number;
+
+@ManyToOne(() => PatientProfile, (patient) => patient.reviews, {
     onDelete: 'CASCADE',
   })
-   @JoinColumn({ name: 'patientId' })
-  patient: PatientProfile;
+  @JoinColumn({ name: 'patientId' })
+patient: PatientProfile;
 
     @ManyToOne(() => DoctorProfile, (doctor) => doctor.reviews, {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'doctorId' })
   doctor: DoctorProfile;
+
+  @Column({ nullable: true })
+  ratings: number;
 }

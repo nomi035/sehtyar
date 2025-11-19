@@ -45,4 +45,9 @@ export class ReviewsController {
   remove(@Param('id') id: string) {
     return this.reviewsService.remove(+id);
   }
+
+  @Get('/by/doctor/:doctorId')
+  findByDoctor(@Param('doctorId') doctorId: string) {
+    return this.reviewsService.findByDoctor(+doctorId);
+  }
 }
