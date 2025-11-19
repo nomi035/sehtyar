@@ -7,7 +7,7 @@ import { Column, Entity, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
 
 export enum AppointmentStatus {
   PENDING = 'pending',
-  CONFIRMED = 'confirmed',
+  NOTAPPEARED = 'notappeared',
   COMPLETED = 'completed',
   CANCELLED = 'cancelled',
 }

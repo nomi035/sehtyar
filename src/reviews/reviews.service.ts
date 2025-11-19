@@ -60,7 +60,7 @@ export class ReviewsService {
   findByDoctor(doctorId: number) {
     return this.reviewRepository.find({
       where: { doctorId },
-      relations: ['patient', 'doctor'],
+      relations: ['patient.user', 'doctor'],
     });
   } 
 }

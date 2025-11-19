@@ -10,7 +10,8 @@ import {
   UseGuards,
   UseInterceptors,
   UploadedFiles,
-  Query
+  Query,
+  UploadedFile
 } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
@@ -22,10 +23,11 @@ import { currentUser } from 'src/decorators/currentUser';
 import { DoctorProfileService } from 'src/doctor-profile/doctor-profile.service';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
 import { ApiBearerAuth } from '@nestjs/swagger';
-import { FileFieldsInterceptor } from '@nestjs/platform-express';
+import { FileFieldsInterceptor, FileInterceptor } from '@nestjs/platform-express';
 import { FileService } from 'src/file-upload/file-upload.service';
 import { ApiQuery, ApiTags } from '@nestjs/swagger';
 import { use } from 'passport';
+import { AppointmentStatus } from './entities/appointment.entity';
 
 @Controller('appointments')
 export class AppointmentsController {
@@ -167,11 +169,7 @@ async createForClinic(
     return this.appointmentsService.findOne(+id);
   }
 
-   @UseInterceptors(
-    FileFieldsInterceptor([{ name: 'medicalHistoryFiles', maxCount: 10 },
-      { name: 'prescriptionFile', maxCount: 1 }
-    ]),
-  )
+
  @Patch(':id')
 @UseInterceptors(
   FileFieldsInterceptor([
@@ -189,6 +187,7 @@ async update(
   @Body() updateAppointmentDto: UpdateAppointmentDto,
 ) {
 
+  console.log('Files received:', files); // Debugging line
   const medicalFilesUrls = files?.medicalHistoryFiles
     ? await Promise.all(
         files.medicalHistoryFiles.map((file) =>
@@ -202,6 +201,7 @@ async update(
     const file = files.prescriptionFile[0];
     const url = await this.fileService.uploadToS3(file.buffer, file.originalname);
     updateAppointmentDto.prescriptionFile = url.Location;
+     updateAppointmentDto.status = AppointmentStatus.COMPLETED
   }
 
   const existing = await this.appointmentsService.findOne(+id);
@@ -251,4 +251,22 @@ async update(
     const doctor=await this.doctorService.findDoctorByUserId(user.userId)
     return await this.appointmentsService.getDoctorRecentAppointments(doctor.id);
   }
+
+  //   @Patch(':id')
+  // @UseInterceptors(FileInterceptor('prescriptionFile'))
+  // async updateTicket(@Param('id') id: string, @UploadedFile() file: Express.Multer.File,  @Body() updateAppointmentDto: UpdateAppointmentDto) {
+
+  //   if (file) {
+  //    const url = await this.fileService.uploadToS3(file.buffer, file.originalname);
+  //     updateAppointmentDto.prescriptionFile = url.Location;
+  //     return await this.appointmentsService.update(+id, updateAppointmentDto);
+
+  //   }
+  //   else{
+  //     throw new HttpException('File not found', 404);
+  //   }
+
+
+
+  // }
 }
