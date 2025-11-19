@@ -28,7 +28,7 @@ export class AuthService {
     const payload = { username: user.email, userId: user.id,role:user.role };
        let doctorId: number | null = null;
 
-    if (user.role === 'doctor') {
+    if (user.role === 'doctor'|| user.role === 'individual_doctor'|| user.role === 'clinic_doctor') {
       const doctorProfile = await this.doctorProfileService.findDoctorByUserId(user.id);
       doctorId = doctorProfile ? doctorProfile.id : null;
     }

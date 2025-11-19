@@ -8,6 +8,7 @@ import { DoctorProfile } from './entities/doctor-profile.entity';
 import { Repository } from 'typeorm';
 import { User } from 'src/users/entities/user.entity';
 import { hostname } from 'os';
+import { UserRole } from 'src/users/enum/user.enum';
 
 @Injectable()
 export class DoctorProfileService {
@@ -97,4 +98,13 @@ async findAllByClinic(id:number) {
   remove(id: number) {
     return this.doctorProfileRepository.delete(id);
   }
+  async findAllIndividualDoctors(){
+    return this.doctorProfileRepository.find({
+      where:{
+        user:{
+          role:UserRole.INDIVIDUALDOCTOR
+        }
+      }
+    })
+}
 }

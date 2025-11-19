@@ -6,5 +6,6 @@ export enum UserRole {
   CLINIC='clinic',
   CLINICDOCTOR='clinic_doctor',
   CLINICRECEPTIONIST='clinic_receptionist',
-  SUPERADMIN='superadmin'
+  SUPERADMIN='superadmin',
+  INDIVIDUALDOCTOR='individual_doctor'
 }
