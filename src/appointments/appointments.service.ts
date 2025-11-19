@@ -74,7 +74,6 @@ export class AppointmentsService {
       where: {
         doctorId: id,
         appointmentDate: Between(currentDate, dayEnd),
-        status: AppointmentStatus.PENDING
       },
       order: {
         appointmentDate: 'ASC'
