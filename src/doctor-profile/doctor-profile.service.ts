@@ -104,7 +104,8 @@ async findAllByClinic(id:number) {
         user:{
           role:UserRole.INDIVIDUALDOCTOR
         }
-      }
+      },
+      relations:['user']
     })
 }
 }
