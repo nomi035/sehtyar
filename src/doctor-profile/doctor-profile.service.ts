@@ -65,6 +65,20 @@ async findAllByClinic(id:number) {
         return doctor!
     
   }
+   async findDoctorWithReceptionist(userId: number){
+
+    const doctor= await this.doctorProfileRepository.findOne({
+      where:{
+        userId
+      },
+      relations:['receptionist']
+    })
+    if(doctor){
+        return doctor.receptionist 
+    }
+        
+    
+  }
  async filterBySplecialization({ specialization, city }: FilterDoctorDto) {
   const query = this.doctorProfileRepository
     .createQueryBuilder('doctor')

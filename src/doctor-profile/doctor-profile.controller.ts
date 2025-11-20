@@ -257,5 +257,14 @@ export class DoctorProfileController {
      
 
     }
+    @ApiBearerAuth()
+    @Get('/individual/doctor/receptionist')
+    @UseGuards(JwtAuthGuard)
+    async getIndividualDoctorReceptionist(@currentUser() user:any){
+    
+     const doctor = await this.doctorProfileService.findDoctorWithReceptionist(user.userId)
+     return doctor
+    }
+
 
 }
