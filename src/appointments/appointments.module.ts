@@ -12,5 +12,6 @@ import { FileUploadModule } from 'src/file-upload/file-upload.module';
   imports: [TypeOrmModule.forFeature([Appointment,]),UsersModule,AuthModule,DoctorProfileModule,FileUploadModule],
   controllers: [AppointmentsController],
   providers: [AppointmentsService],
+  exports:[AppointmentsService]
 })
 export class AppointmentsModule {}

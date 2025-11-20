@@ -39,15 +39,36 @@ export class AppointmentsService {
 
   async getTotalAppointmentsCount(clinicId:number){
   
-    return (await this.appointmentRepository.count({
-      where:{
-        clinicId,
+    const [count,revenue]=await Promise.all([
+      this.appointmentRepository.count({
+        where:{
+          clinicId:clinicId,
+          isClinicAppointment:true
+        }
+      }),
+    this.appointmentRepository.sum("amount",{
+      
+        clinicId:clinicId,
         isClinicAppointment:true
       }
-    }),await this.appointmentRepository.sum("amount",{clinicId,isClinicAppointment:true}));
+    )
+    ])
+    const monthWiseStats=await this.appointmentRepository
+    .createQueryBuilder('a')
+    .select([
+      "TO_CHAR(a.appointmentDate, 'YYYY-MM') AS month",
+      "SUM(a.amount) AS totalRevenue",
+      "COUNT(a.id) AS totalAppointments"
+    ])
+    .where("a.clinicId = :clinicId AND a.isClinicAppointment = true", { clinicId })
+    .groupBy("month")
+    .orderBy("month", "ASC")
+    .getRawMany();
+    return {count,revenue,monthWiseStats};   
+
   }
 
-  
+
 
 
   findOne(id: number) {
