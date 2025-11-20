@@ -83,6 +83,7 @@ export class DoctorProfile extends BaseEntity {
 
 
   @OneToOne(() => User, { onDelete: 'CASCADE' })
+  @JoinColumn()
   receptionist: User;
 
 
