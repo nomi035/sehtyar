@@ -38,6 +38,22 @@ export class UsersService {
     return await this.usersRepository.findOne({ where: { id }, relations: ['patientProfile'] });
   }
 
+  async getClinicUsersCount(clinicId: number) {
+    const [doctorsCount,patientCount] = await Promise.all([await this.usersRepository.count({
+      where:{
+        role: UserRole.DOCTOR,
+        clinicId: clinicId
+      }
+    }),await this.usersRepository.count({
+      where:{
+        role: UserRole.PATIENT,
+        clinicId: clinicId
+      }
+    })
+    ])
+    return { doctorsCount,patientCount };
+  }
+
 
 
   update(id: number, updateUserDto: UpdateUserDto) {

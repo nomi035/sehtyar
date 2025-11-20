@@ -37,6 +37,18 @@ export class AppointmentsService {
     });
   }
 
+  async getTotalAppointmentsCount(clinicId:number){
+  
+    return (await this.appointmentRepository.count({
+      where:{
+        clinicId,
+        isClinicAppointment:true
+      }
+    }),await this.appointmentRepository.sum("amount",{clinicId,isClinicAppointment:true}));
+  }
+
+  
+
 
   findOne(id: number) {
     return this.appointmentRepository.findOne({ where: { id } });
