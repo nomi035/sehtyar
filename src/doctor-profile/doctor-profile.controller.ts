@@ -245,7 +245,8 @@ export class DoctorProfileController {
       }
 
       const doctor = await this.doctorProfileService.findDoctorByUserId(user.userId)
-      if(doctor.receptionist!==null){
+      
+      if(doctor.receptionist===null){
         const receptionistUser=await this.userService.create({...createUserDto,role:UserRole.RECEPTIONIST})
         doctor.receptionist=receptionistUser
         await this.doctorProfileService.update(doctor.id,doctor)
