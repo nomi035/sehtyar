@@ -11,6 +11,7 @@ import {
   UploadedFile,
   Query,
   UseGuards,
+  BadRequestException,
 } from '@nestjs/common';
 import { DoctorProfileService } from './doctor-profile.service';
 import { CreateDoctorProfileDto } from './dto/create-doctor-profile.dto';
@@ -231,4 +232,30 @@ export class DoctorProfileController {
     const doctor = await this.doctorProfileService.findDoctorByUserId(user.userId)
     return await this.userService.findPatientsByDoctorId(doctor.id,user.userId)
   }
+
+  @Patch('/add/resceptionist')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  async addReceptionistToDoctor(
+    @currentUser() user: any,
+  @Body()createUserDto:CreateUserDto){
+      const activeUser = await this.userService.findOne(user.userId);
+      if(activeUser?.role!==UserRole.INDIVIDUALDOCTOR){
+        throw new BadRequestException('Only individual doctors clinic can add receptionists');
+      }
+
+      const doctor = await this.doctorProfileService.findDoctorByUserId(user.userId)
+      if(doctor.receptionist!==null){
+        const receptionistUser=await this.userService.create({...createUserDto,role:UserRole.RECEPTIONIST})
+        doctor.receptionist=receptionistUser
+        await this.doctorProfileService.update(doctor.id,doctor)
+         return "receptionist added successfully"
+
+      }
+      else 
+      throw new BadRequestException('Doctor already have a receptionist');
+     
+
+    }
+
 }
