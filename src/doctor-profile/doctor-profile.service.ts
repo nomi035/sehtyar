@@ -7,7 +7,6 @@ import { DoctorProfile } from './entities/doctor-profile.entity';
 
 import { Repository } from 'typeorm';
 import { User } from 'src/users/entities/user.entity';
-import { hostname } from 'os';
 import { UserRole } from 'src/users/enum/user.enum';
 
 @Injectable()
