@@ -29,6 +29,7 @@ import { get } from 'http';
 import { PatientProfileService } from 'src/patient-profile/patient-profile.service';
 import { JwtAuthGuard } from 'src/auth/guards/auth.guards';
 import { currentUser } from 'src/decorators/currentUser';
+import { ClinicService } from 'src/clinic/clinic.service';
 
 @Controller('doctor-profile')
 export class DoctorProfileController {
@@ -37,6 +38,7 @@ export class DoctorProfileController {
     private readonly doctorProfileService: DoctorProfileService,
     private readonly fileService: FileService,
     private readonly dataSource: DataSource,
+    private readonly clinicService:ClinicService,
   ) { }
 
   @Post()
@@ -95,6 +97,7 @@ export class DoctorProfileController {
     await queryRunner.startTransaction();
 
     try {
+     
       const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
       if (userExist) {
         throw new NotFoundException('User already exists');
@@ -149,13 +152,16 @@ export class DoctorProfileController {
     await queryRunner.startTransaction();
 
     try {
+       const clinic=await this.clinicService.create({
+        isDoctorClinic:true,
+      })
       const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
       if (userExist) {
         throw new NotFoundException('User already exists');
       }
 
       if(activeUser){
-      const newUser = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.INDIVIDUALDOCTOR ,});
+      const newUser = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.INDIVIDUALDOCTOR ,clinicId:clinic.id});
 
       let profilePicUrl = '';
       if (file) {
@@ -247,7 +253,7 @@ export class DoctorProfileController {
       const doctor = await this.doctorProfileService.findDoctorByUserId(user.userId)
       
       if(doctor.receptionist===null){
-        const receptionistUser=await this.userService.create({...createUserDto,role:UserRole.RECEPTIONIST})
+        const receptionistUser=await this.userService.create({...createUserDto,role:UserRole.RECEPTIONIST,clinicId:activeUser.clinicId})
         doctor.receptionist=receptionistUser
         await this.doctorProfileService.update(doctor.id,doctor)
          return "receptionist added successfully"

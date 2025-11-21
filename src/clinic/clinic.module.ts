@@ -10,5 +10,6 @@ import { AppointmentsModule } from 'src/appointments/appointments.module';
   controllers: [ClinicController],
   providers: [ClinicService],
   imports: [TypeOrmModule.forFeature([Clinic]),UsersModule,AppointmentsModule],
+  exports:[ClinicService]
 })
 export class ClinicModule {}

@@ -2,13 +2,13 @@ import { ApiProperty } from "@nestjs/swagger";
 
 export class CreateClinicDto {
        @ApiProperty()
-        name: string;
+        name?: string;
     
          @ApiProperty()
-        address: string;
+        address?: string;
     
         @ApiProperty()
-        phone: string;
+        phone?: string;
     
         
     
@@ -16,8 +16,8 @@ export class CreateClinicDto {
         isDoctorClinic: boolean;
     
         @ApiProperty()
-        email: string;
+        email?: string;
     
         @ApiProperty()
-        password: string;
+        password?: string;
 }

@@ -21,8 +21,8 @@ export class ClinicController {
   @Post()
   async create(@Body() createClinicDto: CreateClinicDto) {
     let createUserDto:CreateUserDto={
-      email:createClinicDto.email,
-      password:createClinicDto.password,
+      email:createClinicDto.email!,
+      password:createClinicDto.password!,
       role:UserRole.CLINIC,
       fullName:createClinicDto.name
       

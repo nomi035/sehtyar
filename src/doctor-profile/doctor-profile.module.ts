@@ -7,9 +7,10 @@ import { User } from 'src/users/entities/user.entity';
 import { UsersModule } from 'src/users/users.module';
 import { FileUploadModule } from 'src/file-upload/file-upload.module';
 import { PatientProfileModule } from 'src/patient-profile/patient-profile.module';
+import { ClinicModule } from 'src/clinic/clinic.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([DoctorProfile, User]), UsersModule, FileUploadModule],
+  imports: [TypeOrmModule.forFeature([DoctorProfile, User]), UsersModule, FileUploadModule,ClinicModule],
   controllers: [DoctorProfileController],
   providers: [DoctorProfileService],
   exports: [DoctorProfileService]
