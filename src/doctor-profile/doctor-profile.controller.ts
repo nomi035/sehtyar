@@ -38,6 +38,7 @@ export class DoctorProfileController {
     private readonly doctorProfileService: DoctorProfileService,
     private readonly fileService: FileService,
     private readonly dataSource: DataSource,
+    private readonly clinicService: ClinicService,
 
   ) { }
 
@@ -164,16 +165,16 @@ export class DoctorProfileController {
     await queryRunner.startTransaction();
 
     try {
-      //  const clinic=await this.clinicService.create({
-      //   isDoctorClinic:true,
-      // })
+       const clinic=await this.clinicService.create({
+        isDoctorClinic:true,
+      })
       const userExist = await this.userService.findOneByEmail(createDoctorWithUserDto.user.email);
       if (userExist) {
         throw new NotFoundException('User already exists');
       }
 
       if(activeUser){
-      const newUser = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.INDIVIDUALDOCTOR ,clinicId:1});
+      const newUser = await this.userService.create({ ...createDoctorWithUserDto.user, role: UserRole.INDIVIDUALDOCTOR ,clinicId:clinic.id});
 
       let profilePicUrl = '';
       if (file) {

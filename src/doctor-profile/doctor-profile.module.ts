@@ -10,7 +10,7 @@ import { ClinicModule } from 'src/clinic/clinic.module';
 
 
 @Module({
-  imports: [TypeOrmModule.forFeature([DoctorProfile]), UsersModule, FileUploadModule],
+  imports: [TypeOrmModule.forFeature([DoctorProfile]), UsersModule, FileUploadModule,ClinicModule],
   controllers: [DoctorProfileController],
   providers: [DoctorProfileService],
   exports: [DoctorProfileService]
