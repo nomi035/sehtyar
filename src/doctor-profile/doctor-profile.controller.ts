@@ -46,8 +46,13 @@ export class DoctorProfileController {
   @ApiBody({ type: CreateDoctorWithUserDto })
   async create(
     @UploadedFile() file: Express.Multer.File,
-    @Body() createDoctorWithUserDto: CreateDoctorWithUserDto,
+    @Body() body:any
   ) {
+    const createDoctorWithUserDto: CreateDoctorWithUserDto = {
+        user: JSON.parse(body.user),
+        doctorProfile: JSON.parse(body.doctorProfile)
+    };
+
     const queryRunner = this.dataSource.createQueryRunner();
     await queryRunner.connect();
     await queryRunner.startTransaction();
@@ -88,9 +93,16 @@ export class DoctorProfileController {
   @ApiBody({ type: CreateDoctorWithUserDto })
   async createByClinic(
     @UploadedFile() file: Express.Multer.File,
-    @Body() createDoctorWithUserDto: CreateDoctorWithUserDto,
+    @Body() body: any,
     @currentUser() user: any,
-  ) {
+  ) 
+  {
+    const createDoctorWithUserDto: CreateDoctorWithUserDto = {
+        user: JSON.parse(body.user),
+        doctorProfile: JSON.parse(body.doctorProfile)
+    };
+
+    
     const activeUser = await this.userService.findOne(user.userId);
     const queryRunner = this.dataSource.createQueryRunner();
     await queryRunner.connect();
