@@ -262,13 +262,14 @@ export class DoctorProfileController {
       if(activeUser?.role!==UserRole.INDIVIDUALDOCTOR){
         throw new BadRequestException('Only individual doctors clinic can add receptionists');
       }
-
-      const doctor = await this.doctorProfileService.findDoctorByUserId(user.userId)
       
-      if(doctor.receptionist===null){
+      const doctor = await this.doctorProfileService.findDoctorWithReceptionist(user.userId)
+      console.log(doctor!.receptionist);
+      
+      if(doctor!.receptionist===null){
         const receptionistUser=await this.userService.create({...createUserDto,role:UserRole.RECEPTIONIST,clinicId:activeUser.clinicId})
-        doctor.receptionist=receptionistUser
-        await this.doctorProfileService.update(doctor.id,doctor)
+        doctor!.receptionist=receptionistUser
+        await this.doctorProfileService.update(doctor!.id,doctor!)
          return "receptionist added successfully"
 
       }

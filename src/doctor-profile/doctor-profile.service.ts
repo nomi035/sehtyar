@@ -73,7 +73,7 @@ async findAllByClinic(id:number) {
       relations:['receptionist']
     })
     if(doctor){
-        return doctor.receptionist 
+        return doctor
     }
         
     
