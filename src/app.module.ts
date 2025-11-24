@@ -13,6 +13,7 @@ import { AvailabilityModule } from './availability/availability.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { MessagesModule } from './messages/messages.module';
 import { ClinicModule } from './clinic/clinic.module';
+import { SignalingModule } from './signaling/signaling.module';
 
 
 @Module({
@@ -43,7 +44,7 @@ import { ClinicModule } from './clinic/clinic.module';
      ReviewsModule,
      MessagesModule,
      ClinicModule,
-    
+    SignalingModule
   ],
   controllers: [AppController],
   providers: [AppService],

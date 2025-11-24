@@ -65,13 +65,14 @@ async findAllByClinic(id:number) {
     
   }
    async findDoctorWithReceptionist(userId: number){
-
+     
     const doctor= await this.doctorProfileRepository.findOne({
       where:{
         userId
       },
       relations:['receptionist']
     })
+  
     if(doctor){
         return doctor
     }
